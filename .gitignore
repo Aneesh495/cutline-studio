@@ -1,0 +1,15 @@
+target/
+Cargo.lock.bak
+evidence/
+dist_pkg/
+upload_assets/
+release_assets/
+web/node_modules/
+web/dist/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.mp4.tmp
+*.wal.tmp
+data/generated/

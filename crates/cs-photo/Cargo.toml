@@ -1,0 +1,12 @@
+[package]
+name = "cs-photo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+cs-color = { path = "../cs-color" }
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
