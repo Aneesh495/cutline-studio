@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 cs-core = { path = "../cs-core" }
+cs-color = { path = "../cs-color" }
 cs-timeline = { path = "../cs-timeline" }
 cs-photo = { path = "../cs-photo" }
 chrono.workspace = true
