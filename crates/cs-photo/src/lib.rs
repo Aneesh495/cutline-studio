@@ -3,19 +3,29 @@
 
 pub mod buffer;
 pub mod curves;
+pub mod demosaic;
+pub mod denoise;
 pub mod geometry;
 pub mod heal;
+pub mod morphology;
+pub mod optics;
 pub mod params;
 pub mod pipeline;
+pub mod stitch_hdr;
 
 pub use buffer::PhotoBuffer;
 pub use curves::{ChannelCurves, CurvePoint, SplineCurve};
+pub use demosaic::{demosaic_bayer_malvar, BayerPattern, RawSensorFrame};
+pub use denoise::{apply_bilateral_denoise, DenoiseParams};
 pub use geometry::{
     compute_homography, invert_3x3, resample_bilinear, resample_lanczos3, warp_crop_perspective,
 };
 pub use heal::{apply_heal_strokes, evaluate_local_mask};
+pub use morphology::{apply_clahe_luma, guided_refine_mask};
+pub use optics::{apply_lens_correction, LensCorrectionParams};
 pub use params::{
     CropRect, HealStroke, LocalAdjustment, LocalMaskShape, PerspectiveQuad, PhotoEditStack,
     PhotoPreset,
 };
 pub use pipeline::{apply_photo_stack, apply_photo_stack_tile, compute_affected_tiles};
+pub use stitch_hdr::merge_exposure_brackets;
