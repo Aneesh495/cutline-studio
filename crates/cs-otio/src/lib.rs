@@ -1,5 +1,8 @@
-//! OpenTimelineIO (`.otio`) JSON exchange subset importer and exporter
+//! OpenTimelineIO (`.otio`) JSON exchange subset and FCPXML v1.10 interchange
 //! with explicit reporting of unsupported effects.
+
+pub mod fcpxml;
+pub use fcpxml::{export_sequence_fcpxml, import_fcpxml_sequence};
 
 use cs_color::BlendMode;
 use cs_core::{
