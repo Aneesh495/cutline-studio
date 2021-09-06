@@ -1,5 +1,7 @@
 //! Cutline Studio CLI entrypoint (`cutline`).
 
+mod extra_cmds;
+
 use clap::{Parser, Subcommand};
 use cs_core::Result;
 use cs_jobs::{run_or_resume_video_export, ExportJobRequest, ExportPresetKind};
@@ -104,6 +106,27 @@ enum Commands {
     },
     /// Display codec backend status and third-party notices
     Notices,
+    /// Check GPU compute adapter, codec health, and runtime capabilities
+    Doctor,
+    /// Export sequence to CMX 3600 EDL
+    EdlExport {
+        #[arg(long)]
+        project: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Export sequence to FCPXML v1.10
+    FcpxmlExport {
+        #[arg(long)]
+        project: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Probe an MP4 container for atoms, timescale, and VFR jitter
+    Probe {
+        #[arg(long)]
+        media: PathBuf,
+    },
     /// Stage verified release evidence bundle and checks for a tagged release
     Release {
         #[arg(long)]
@@ -277,6 +300,10 @@ fn run() -> Result<()> {
                 println!("\n{}", fs::read_to_string("THIRD_PARTY_NOTICES.md")?);
             }
         }
+        Commands::Doctor => extra_cmds::run_doctor()?,
+        Commands::EdlExport { project, out } => extra_cmds::run_edl_export(&project, &out)?,
+        Commands::FcpxmlExport { project, out } => extra_cmds::run_fcpxml_export(&project, &out)?,
+        Commands::Probe { media } => extra_cmds::run_probe_media(&media)?,
         Commands::Release {
             tag,
             out_dir,
