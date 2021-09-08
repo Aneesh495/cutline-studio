@@ -3,6 +3,7 @@
 
 pub mod fixtures;
 pub mod gates;
+pub mod stress;
 pub mod verifier;
 
 pub use fixtures::{bootstrap_demo_project, DemoWorkspace};
