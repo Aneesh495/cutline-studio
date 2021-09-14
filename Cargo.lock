@@ -481,6 +481,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cs-audio"
+version = "0.1.0"
+dependencies = [
+ "cs-core",
+ "cs-media",
+ "cs-render",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "cs-cli"
 version = "0.1.0"
 dependencies = [
@@ -520,6 +531,18 @@ dependencies = [
  "sha2",
  "thiserror 2.0.27",
  "uuid",
+]
+
+[[package]]
+name = "cs-effects"
+version = "0.1.0"
+dependencies = [
+ "cs-color",
+ "cs-core",
+ "cs-photo",
+ "rayon",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -565,7 +588,9 @@ dependencies = [
 name = "cs-otio"
 version = "0.1.0"
 dependencies = [
+ "cs-color",
  "cs-core",
+ "cs-photo",
  "cs-timeline",
  "serde",
  "serde_json",
@@ -578,9 +603,11 @@ version = "0.1.0"
 dependencies = [
  "cs-color",
  "cs-core",
+ "hex",
  "rayon",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -638,6 +665,7 @@ name = "cs-undo"
 version = "0.1.0"
 dependencies = [
  "chrono",
+ "cs-color",
  "cs-core",
  "cs-photo",
  "cs-timeline",
