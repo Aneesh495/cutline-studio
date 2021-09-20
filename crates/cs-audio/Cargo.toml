@@ -1,0 +1,12 @@
+[package]
+name = "cs-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+cs-media = { path = "../cs-media" }
+cs-render = { path = "../cs-render" }
+serde.workspace = true
+serde_json.workspace = true
