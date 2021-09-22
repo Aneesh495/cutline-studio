@@ -3,7 +3,9 @@
 //! and perceptual Delta-E verification math.
 
 pub mod aces;
+pub mod color_checker;
 pub mod grading;
+pub mod hald_clut;
 pub mod icc;
 pub mod lut;
 pub mod matrices;
@@ -14,7 +16,9 @@ pub mod tonemap;
 pub mod transfer;
 
 pub use aces::{aces_rrt_odt_srgb, linear_to_log, log_to_linear, CameraLogProfile};
+pub use color_checker::{solve_color_correction_matrix, ReferencePatch, CLASSIC_24_PATCHES};
 pub use grading::{hsl_to_rgb, rgb_to_hsl, AscCdl, HslSixVectors, ThreeWayWheels};
+pub use hald_clut::{bake_grade_to_cube_lut, generate_hald_clut_identity};
 pub use icc::IccMatrixProfile;
 pub use lut::{CubeLut, LutKind};
 pub use matrices::{
