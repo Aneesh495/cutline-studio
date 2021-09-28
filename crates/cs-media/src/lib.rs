@@ -8,6 +8,7 @@ pub mod privacy;
 pub mod probe;
 pub mod proxy;
 pub mod raw_stream;
+pub mod thumbnail;
 pub mod waveform_cache;
 
 pub use audio::{
@@ -28,6 +29,7 @@ pub use proxy::{
     verify_masters_online, MediaSourceProvider,
 };
 pub use raw_stream::{read_y4m_stream, save_exr_hdr, write_y4m_stream};
+pub use thumbnail::{build_filmstrip_sheet, detect_scene_cuts, SceneCutEvent};
 pub use waveform_cache::{
     build_waveform_mipmap, estimate_audio_sync_offset, PeakBucket, WaveformMipmap,
 };
