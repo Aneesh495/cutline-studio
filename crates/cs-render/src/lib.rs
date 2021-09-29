@@ -10,6 +10,7 @@ pub mod graph;
 pub mod optical_flow;
 pub mod profiler;
 pub mod scopes;
+pub mod scopes_pro;
 pub mod transitions;
 pub mod wgsl_shaders;
 
@@ -25,5 +26,8 @@ pub use graph::{
 pub use optical_flow::{estimate_block_motion, interpolate_frame_optical_flow, MotionVector};
 pub use profiler::{export_render_plan_dot, summarize_render_timings, RenderTelemetrySummary};
 pub use scopes::{compute_scopes, ScopesReport};
+pub use scopes_pro::{
+    analyze_cie_gamut, render_false_color_ire, render_focus_peaking, GamutReport,
+};
 pub use transitions::evaluate_transition_frame;
 pub use wgsl_shaders::{validate_wgsl_sources, BLUR_SEPARABLE_WGSL, LUT3D_WGSL};
