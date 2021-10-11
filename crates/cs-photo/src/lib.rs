@@ -12,6 +12,7 @@ pub mod optics;
 pub mod panorama;
 pub mod params;
 pub mod pipeline;
+pub mod raw_develop;
 pub mod retouch;
 pub mod stitch_hdr;
 
@@ -31,6 +32,9 @@ pub use params::{
     PhotoPreset,
 };
 pub use pipeline::{apply_photo_stack, apply_photo_stack_tile, compute_affected_tiles};
+pub use raw_develop::{
+    apply_dehaze, apply_split_toning, recover_clipped_highlights, SplitToneParams,
+};
 pub use retouch::{
     apply_dodge_and_burn, decompose_frequency_separation, recombine_frequency_separation,
     DodgeBurnStroke,
