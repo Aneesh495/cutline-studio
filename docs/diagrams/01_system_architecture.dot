@@ -1,0 +1,17 @@
+digraph SystemArchitecture {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica"];
+
+  Ingest [label="Media Import & Proxies\n(cs-media: OpenH264, Symphonia, Image, VFR)"];
+  Timeline [label="Timeline & Document Model\n(cs-timeline, cs-undo: Rational64, WAL)"];
+  Render [label="Color & Effects Render Graph\n(cs-color, cs-photo, cs-effects, cs-render)"];
+  Delivery [label="Editor, Delivery & Recovery\n(cs-server, cs-cli, cs-jobs, web UI)"];
+  Verify [label="Independent Semantic Verifier\n(cs-verify: G01-G06 & Negative Controls)", style="dashed,filled", fillcolor="#1e293b", color="#facc15"];
+
+  Ingest -> Timeline [label="MediaId + VfrFrameTable"];
+  Timeline -> Render [label="FrameRenderPlan"];
+  Render -> Delivery [label="Tiles + Scopes + Audio Mix"];
+  Ingest -> Verify [style=dashed, label="SHA-256 + EXIF"];
+  Delivery -> Verify [style=dashed, label="MP4 + WAV + PNG"];
+}

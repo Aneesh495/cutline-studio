@@ -1,0 +1,14 @@
+digraph ColorPipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Input [label="Input Media\n(sRGB / Rec.709 / P3 / PQ / Log)"];
+  Eotf [label="EOTF + Bradford 3x3 IDT\n(cs-color)"];
+  Working [label="Linear Working Space\n(LinearRec709 / ACEScg)"];
+  Grade [label="Photo Stack & Grading\n(Exposure, WB, Curves, 3D LUT)"];
+  Composite [label="Premultiplied Alpha Blend\n(Porter-Duff + Blend Modes)"];
+  Odt [label="Tone Map + ODT OETF\n(View sRGB / Export Rec.709 / HDR)"];
+
+  Input -> Eotf -> Working -> Grade -> Composite -> Odt;
+}

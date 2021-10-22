@@ -1,0 +1,19 @@
+digraph NegativeControlVerifier {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Bundle [label="Verified Acceptance Bundle\n(acceptance_report.json + SHA256SUMS.txt)"];
+  NC1 [label="NC01: Altered Timebase\n(29.97 -> 30/1 + recompute SHA256)"];
+  NC2 [label="NC02: Altered Colorspace\n(Srgb -> Rec2100Pq + recompute SHA256)"];
+  NC3 [label="NC03: Ignored Crop\n(320x180 vs 288x162 + recompute SHA256)"];
+  NC4 [label="NC04: Skipped Frames\n(Drop MP4 frames + recompute SHA256)"];
+  NC5 [label="NC05: Leaked EXIF GPS\n(Inject GPSLatitude + recompute SHA256)"];
+  Reject [label="Independent Verifier Rejects All 5\n(cs-verify::verify_bundle)", fillcolor="#7f1d1d", color="#ef4444"];
+
+  Bundle -> NC1 -> Reject;
+  Bundle -> NC2 -> Reject;
+  Bundle -> NC3 -> Reject;
+  Bundle -> NC4 -> Reject;
+  Bundle -> NC5 -> Reject;
+}

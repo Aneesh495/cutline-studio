@@ -1,0 +1,13 @@
+digraph AudioDspPipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Decode [label="Symphonia / WAV Decode\n(44.1 / 48 / 96 kHz)"];
+  Resample [label="Kaiser-Sinc / WSOLA\n(Sample Clock + Speed Curve)"];
+  TrackMix [label="Track Gain, Pan, Envelopes\n(J/L Cuts & Crossfades)"];
+  Dsp [label="Biquad EQ, Compressor, Reverb\n(cs-audio + cs-render)"];
+  Meter [label="BS.1770-4 LUFS & 4x True Peak\n(Loudness Normalization)"];
+
+  Decode -> Resample -> TrackMix -> Dsp -> Meter;
+}

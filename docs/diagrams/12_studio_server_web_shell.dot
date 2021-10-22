@@ -1,0 +1,14 @@
+digraph StudioServerWebShell {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Ui [label="React / TypeScript Web Shell\n(Edit, Color, Photo, Audio Tabs)"];
+  Server [label="cs-server (tiny_http)\n(/api/edit, /api/render/frame, /api/render/scopes)"];
+  Core [label="Shared Rust Domain Core\n(cs-timeline, cs-undo, cs-render, cs-jobs)"];
+  Cli [label="cutline CLI\n(demo, acceptance, verify, release)"];
+
+  Ui -> Server [label="JSON + PNG"];
+  Server -> Core;
+  Cli -> Core;
+}

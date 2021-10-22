@@ -1,0 +1,18 @@
+digraph RationalClockModel {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Tick [label="TimelineTick\nRational64 (num/den, i128 checked)"];
+  FrameIdx [label="Video Frame Index\nfloor(t * fps)"];
+  DropFrame [label="SMPTE Drop-Frame Label\n29.97 / 59.94 ST 12-1"];
+  SampleIdx [label="Audio SampleTime\nround_even(t * 48000 Hz)"];
+  SpeedInt [label="SpeedCurve Integral\ntau(local_t)"];
+  VfrLookup [label="VfrFrameTable Lookup\nO(log N) binary search"];
+
+  Tick -> FrameIdx;
+  Tick -> DropFrame;
+  Tick -> SampleIdx;
+  Tick -> SpeedInt;
+  SpeedInt -> VfrLookup [label="source_time"];
+}
