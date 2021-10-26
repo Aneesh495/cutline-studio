@@ -7,12 +7,16 @@ pub mod image_io;
 pub mod lut_io;
 pub mod mp4;
 pub mod mux_av;
+pub mod mxf_op1a_lite;
 pub mod privacy;
 pub mod probe;
 pub mod proxy;
+pub mod proxy_manager;
 pub mod raw_stream;
+pub mod subtitle_burn_font;
 pub mod thumbnail;
 pub mod waveform_cache;
+pub mod webm_ivf;
 
 pub use audio::{
     decode_wav, encode_wav, measure_audio_meters, mix_sequence_audio, AudioBuffer,
@@ -26,6 +30,7 @@ pub use mp4::{
     Mp4EncodeOptions,
 };
 pub use mux_av::encode_av_mp4;
+pub use mxf_op1a_lite::{inspect_mxf_op1a, write_mxf_op1a_lite, MxfOp1aMetadata};
 pub use privacy::{
     inject_synthetic_exif_tags, inspect_privacy_metadata, scrub_file_metadata, PrivacyAuditReport,
 };
@@ -34,8 +39,13 @@ pub use proxy::{
     generate_proxy_asset, import_media_entry, relink_media_asset, sha256_file,
     verify_masters_online, MediaSourceProvider,
 };
+pub use proxy_manager::{ProxyCacheEntry, ProxyCacheManifest, ProxyScaleTier};
 pub use raw_stream::{read_y4m_stream, save_exr_hdr, write_y4m_stream};
+pub use subtitle_burn_font::{
+    layout_subtitle_lines, render_burned_subtitle_card, SubtitleBurnStyle,
+};
 pub use thumbnail::{build_filmstrip_sheet, detect_scene_cuts, SceneCutEvent};
 pub use waveform_cache::{
     build_waveform_mipmap, estimate_audio_sync_offset, PeakBucket, WaveformMipmap,
 };
+pub use webm_ivf::{read_ivf_container, write_ivf_container, IvfCodec, IvfFramePacket, IvfHeader};
