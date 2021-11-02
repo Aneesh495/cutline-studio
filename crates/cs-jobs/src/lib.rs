@@ -3,15 +3,23 @@
 
 pub mod batch;
 pub mod checkpoint;
+pub mod disk_monitor;
 pub mod exporter;
 pub mod presets;
 pub mod qc;
+pub mod render_queue;
+pub mod watch_folder;
 
 pub use batch::{run_batch_export, BatchExportSummary, PhotoBatchExportItem};
 pub use checkpoint::{ExportJobCheckpoint, JobStatus};
+pub use disk_monitor::{
+    check_disk_headroom, collect_project_bundle, CollectBundleSummary, DiskHeadroomReport,
+};
 pub use exporter::{
     run_or_resume_video_export, verify_repeat_export_determinism, ExportJobRequest,
     ExportJobResult,
 };
 pub use presets::{ExportPreset, ExportPresetKind};
 pub use qc::{run_delivery_qc, DeliveryQcReport};
+pub use render_queue::{QueuePriority, QueuedRenderJob, RenderQueueState};
+pub use watch_folder::{scan_watch_folder, WatchFolderCandidate};
