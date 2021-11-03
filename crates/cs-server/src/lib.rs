@@ -1,5 +1,6 @@
 //! HTTP + JSON + PNG studio server wiring the web shell directly to the Rust domain core.
 
+pub mod batch_routes;
 pub mod routes_ext;
 
 use cs_core::{ColorSpace, CutlineError, MediaId, Result};
@@ -439,6 +440,31 @@ fn handle_request(
             let st = state.lock().unwrap();
             let diag = routes_ext::build_media_diagnostics_json(&st.project, &st.audio_sources)?;
             respond_json(req, &serde_json::json!({ "ok": true, "diagnostics": diag }))
+        }
+        (Method::Get, "/api/analytics") => {
+            let st = state.lock().unwrap();
+            let payload = batch_routes::build_analytics_json(&st.project)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "analytics": payload }))
+        }
+        (Method::Get, "/api/presets") => {
+            respond_json(req, &serde_json::json!({ "ok": true, "catalog": batch_routes::list_builtin_presets_json() }))
+        }
+        (Method::Post, "/api/search") => {
+            let body: batch_routes::SearchRequest = serde_json::from_slice(&read_body(req)?)?;
+            let st = state.lock().unwrap();
+            let found = batch_routes::execute_search_json(&st.project, &body.query)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "search": found }))
+        }
+        (Method::Post, "/api/macro") => {
+            let body: batch_routes::MacroRequest = serde_json::from_slice(&read_body(req)?)?;
+            let mut st = state.lock().unwrap();
+            let summary = batch_routes::apply_macro_script_to_project(&mut st.project, &body.script)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "macro": summary, "project": st.project }))
+        }
+        (Method::Post, "/api/gaps/close") => {
+            let mut st = state.lock().unwrap();
+            let closed = batch_routes::close_root_gaps_in_project(&mut st.project)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "closed_duration": closed, "project": st.project }))
         }
         (Method::Post, "/api/export") => {
             let body: ExportBody = serde_json::from_slice(&read_body(req)?)?;
