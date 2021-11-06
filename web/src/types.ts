@@ -232,3 +232,77 @@ export interface ProjectResponse {
 export function rationalToSec(r: Rational64): number {
   return r.den === 0 ? 0 : r.num / r.den;
 }
+export interface AnalyticsGap {
+  track_id: string;
+  track_name: string;
+  start: Rational64;
+  end: Rational64;
+  duration: Rational64;
+}
+
+export interface SequenceAnalytics {
+  track_count: number;
+  clip_count: number;
+  marker_count: number;
+  subtitle_cue_count: number;
+  total_duration_sec: number;
+}
+
+export interface AnalyticsResponse {
+  ok: boolean;
+  analytics: {
+    sequence: SequenceAnalytics;
+    footprint: Record<string, unknown>;
+    gaps: AnalyticsGap[];
+    unused_media_count: number;
+    flattened_span_count: number;
+  };
+}
+
+export interface PresetCatalogItem {
+  name: string;
+  description: string;
+  exposure_ev: number;
+  contrast: number;
+  temperature_kelvin: number;
+}
+
+export interface ClipSearchMatch {
+  track_id: string;
+  track_name: string;
+  clip_id: string;
+  clip_name: string;
+  start: Rational64;
+  duration: Rational64;
+}
+
+export interface ExchangeBundleResponse {
+  ok: boolean;
+  bundle: {
+    edl: string;
+    fcpxml: string;
+  };
+}
+
+export interface GradeNodeSpec {
+  id: string;
+  label: string;
+  kind: "cdl" | "curves" | "lut3d" | "halation" | "chroma_key" | "odt";
+  enabled: boolean;
+  mix: number;
+  params: Record<string, number | string>;
+}
+
+export interface EffectRackState {
+  bloomThreshold: number;
+  bloomRadiusPx: number;
+  bloomIntensity: number;
+  crtScanlines: number;
+  crtChromaBleed: number;
+  kaleidoscopeSectors: number;
+  kaleidoscopeZoom: number;
+  keyTolerance: number;
+  matteFeatherPx: number;
+  matteChokePx: number;
+  zoneEqEv: number[];
+}
