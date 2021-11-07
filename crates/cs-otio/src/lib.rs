@@ -2,7 +2,11 @@
 //! with explicit reporting of unsupported effects.
 
 pub mod fcpxml;
+pub mod otio_validator;
+pub mod resolve_xml;
 pub use fcpxml::{export_sequence_fcpxml, import_fcpxml_sequence};
+pub use otio_validator::{validate_otio_document, OtioValidationIssue, OtioValidationResult};
+pub use resolve_xml::{export_sequence_xmeml_v5, import_sequence_xmeml_v5};
 
 use cs_color::BlendMode;
 use cs_core::{
