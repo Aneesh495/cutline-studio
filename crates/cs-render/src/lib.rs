@@ -17,6 +17,7 @@ pub mod scopes;
 pub mod scopes_pro;
 pub mod split_compare;
 pub mod transitions;
+pub mod vector_shapes_ext;
 pub mod vector_title;
 pub mod wgsl_kernels_ext;
 pub mod wgsl_shaders;
@@ -45,6 +46,7 @@ pub use scopes_pro::{
 };
 pub use split_compare::{render_comparison_view, CompareViewMode};
 pub use transitions::evaluate_transition_frame;
+pub use vector_shapes_ext::{overlay_safe_area_guides, overlay_timecode_hud, OverlayGuideStyle};
 pub use vector_title::{
     draw_lower_third_card, draw_rounded_rect, eval_cubic_bezier_2d, fill_linear_gradient,
     LinearGradientSpec, RoundedRectSpec,
