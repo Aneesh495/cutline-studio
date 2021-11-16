@@ -15,6 +15,7 @@ pub mod proxy_manager;
 pub mod raw_stream;
 pub mod subtitle_burn_font;
 pub mod thumbnail;
+pub mod wav_bext;
 pub mod waveform_cache;
 pub mod webm_ivf;
 
@@ -45,6 +46,7 @@ pub use subtitle_burn_font::{
     layout_subtitle_lines, render_burned_subtitle_card, SubtitleBurnStyle,
 };
 pub use thumbnail::{build_filmstrip_sheet, detect_scene_cuts, SceneCutEvent};
+pub use wav_bext::{encode_bext_chunk, read_bwf_bext, write_bwf_pcm16, BwfBextMetadata};
 pub use waveform_cache::{
     build_waveform_mipmap, estimate_audio_sync_offset, PeakBucket, WaveformMipmap,
 };
