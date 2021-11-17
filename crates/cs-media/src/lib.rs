@@ -3,6 +3,7 @@
 
 pub mod audio;
 pub mod exif_full;
+pub mod exr_multilayer;
 pub mod image_io;
 pub mod lut_io;
 pub mod mp4;
@@ -24,6 +25,7 @@ pub use audio::{
     AudioMeterReport,
 };
 pub use exif_full::{parse_tiff_exif_block, ExifSummary};
+pub use exr_multilayer::{f16_bits_to_f32, f32_to_f16_bits, inspect_exr_header, write_exr_half_rgba, ExrInspectionReport};
 pub use image_io::{load_image, save_image, ImageExportFormat, ImageSaveOptions};
 pub use lut_io::parse_3dl_lut;
 pub use mp4::{
