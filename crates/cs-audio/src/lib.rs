@@ -5,6 +5,7 @@
 pub mod envelope;
 pub mod fx;
 pub mod loudness;
+pub mod pitch_shifter;
 pub mod resampler;
 pub mod spatial;
 pub mod spectral_eq;
@@ -19,6 +20,7 @@ pub use fx::{
 pub use loudness::{
     measure_true_peak_4x, normalize_to_lufs, LoudnessNormalizationReport,
 };
+pub use pitch_shifter::{apply_mastering_eq, shift_pitch_semitones, MasteringEqParams};
 pub use resampler::{resample_sinc_kaiser, wsola_time_stretch};
 pub use spatial::{apply_haas_widener, pan_mono_to_surround_51};
 pub use spectral_eq::{dominant_frequency_hz, fft_radix2, Complex64};
