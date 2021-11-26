@@ -78,6 +78,24 @@ impl BiquadFilter {
         }
     }
 
+    pub fn low_shelf(sample_rate: f64, freq_hz: f64, q: f64, gain_db: f64) -> Self {
+        let a = 10.0f64.powf(gain_db / 40.0);
+        let w0 = 2.0 * PI * freq_hz.clamp(10.0, sample_rate * 0.45) / sample_rate;
+        let cos_w = w0.cos();
+        let alpha = w0.sin() / (2.0 * q.max(0.1));
+        let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
+        let a0 = (a + 1.0) + (a - 1.0) * cos_w + two_sqrt_a_alpha;
+        Self {
+            b0: (a * ((a + 1.0) - (a - 1.0) * cos_w + two_sqrt_a_alpha)) / a0,
+            b1: (2.0 * a * ((a - 1.0) - (a + 1.0) * cos_w)) / a0,
+            b2: (a * ((a + 1.0) - (a - 1.0) * cos_w - two_sqrt_a_alpha)) / a0,
+            a1: (-2.0 * ((a - 1.0) + (a + 1.0) * cos_w)) / a0,
+            a2: ((a + 1.0) + (a - 1.0) * cos_w - two_sqrt_a_alpha) / a0,
+            z1: 0.0,
+            z2: 0.0,
+        }
+    }
+
     #[inline]
     pub fn process_sample(&mut self, x: f64) -> f64 {
         let y = self.b0 * x + self.z1;
