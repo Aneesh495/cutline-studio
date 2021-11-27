@@ -737,3 +737,55 @@ button.active {
   font-size: 11px;
   color: #c5d1df;
 }
+
+.spline-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #222e3e;
+  margin: 6px 0;
+}
+
+.subtitle-safe-preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 62px;
+  background: linear-gradient(180deg, #161d29 0%, #0b0e14 100%);
+  border: 1px dashed #39485f;
+  border-radius: 6px;
+  margin: 6px 0;
+  padding: 6px;
+}
+
+.subtitle-pill {
+  background: rgba(10, 12, 16, 0.85);
+  color: #f4f7fb;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.hotkey-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.hotkey-table th,
+.hotkey-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #222c3c;
+  text-align: left;
+}
+
+.kbd-badge {
+  background: #1b2433;
+  border: 1px solid #394860;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: #d6e4ff;
+}
