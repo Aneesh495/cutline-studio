@@ -4,6 +4,7 @@
 pub mod analytics;
 pub mod captions_burn;
 pub mod conform;
+pub mod edl_reconform;
 pub mod effects;
 pub mod keyframes;
 pub mod masks;
@@ -18,6 +19,7 @@ pub mod relink_match;
 pub mod ripple_solver;
 pub mod scripting;
 pub mod search;
+pub mod shot_detect;
 pub mod snap;
 pub mod speed;
 pub mod subtitles;
@@ -26,6 +28,7 @@ pub mod templates;
 pub use analytics::{analyze_sequence, summarize_project_footprint, SequenceAnalytics};
 pub use captions_burn::{export_ass_subtitles, parse_ass_subtitles, wrap_caption_lines};
 pub use conform::{export_cmx3600_edl, parse_cmx3600_edl, EdlEvent};
+pub use edl_reconform::{reconform_sequence, ReconformAction, ReconformDelta, ReconformReport};
 pub use effects::{AudioEffectKind, EffectInstance, VideoEffectKind};
 pub use keyframes::{ClipTransform, Easing, Keyframe, KeyframeTrack};
 pub use masks::{evaluate_clip_mask, ClipMask, ClipMaskShape};
@@ -46,6 +49,9 @@ pub use relink_match::{match_relink_candidates, RelinkCandidate};
 pub use ripple_solver::{close_all_track_gaps, ripple_shift_sequence, RippleShiftResult};
 pub use scripting::{execute_edit_macro, parse_edit_macro, MacroCommand};
 pub use search::{find_track_gaps, find_unused_media, search_sequence_clips, ClipMatch, TimelineGap};
+pub use shot_detect::{
+    extract_sequence_chapters, format_webvtt_chapters, format_youtube_chapters, SequenceChapter,
+};
 pub use snap::{collect_snap_targets, propagate_sync_lock_ripple, snap_time, SnapTarget, TrackPatchMap};
 pub use speed::{SpeedCurve, SpeedKeyframe, SpeedRampMode};
 pub use subtitles::{parse_srt, parse_vtt, serialize_srt, serialize_vtt, SubtitleCue};
