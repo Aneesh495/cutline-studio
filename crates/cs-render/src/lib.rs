@@ -8,6 +8,7 @@ pub mod cpu;
 pub mod font;
 pub mod gpu;
 pub mod graph;
+pub mod hdr_overlay;
 pub mod lut_gpu_bridge;
 pub mod matte_feather;
 pub mod optical_flow;
@@ -33,6 +34,7 @@ pub use graph::{
     build_frame_render_plan, compute_dirty_tiles_for_clip_edit, FrameRenderPlan, LayerOp,
     TransitionOp,
 };
+pub use hdr_overlay::{overlay_highlight_zebras, ZebraConfig};
 pub use lut_gpu_bridge::PackedGpuLut3D;
 pub use matte_feather::{refine_alpha_matte, unpremultiply_buffer, MatteRefineParams};
 pub use optical_flow::{estimate_block_motion, interpolate_frame_optical_flow, MotionVector};
