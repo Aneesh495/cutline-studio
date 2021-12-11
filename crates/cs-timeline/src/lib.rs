@@ -2,6 +2,7 @@
 //! speed curves, masks, subtitles, keyframes, markers, and the slow rational oracle.
 
 pub mod analytics;
+pub mod audio_ducking_plan;
 pub mod captions_burn;
 pub mod conform;
 pub mod edl_reconform;
@@ -11,6 +12,7 @@ pub mod masks;
 pub mod model;
 pub mod motion_path;
 pub mod multicam;
+pub mod multicam_sync;
 pub mod nested_flatten;
 pub mod ops;
 pub mod oracle;
@@ -26,6 +28,7 @@ pub mod subtitles;
 pub mod templates;
 
 pub use analytics::{analyze_sequence, summarize_project_footprint, SequenceAnalytics};
+pub use audio_ducking_plan::{plan_timeline_music_ducking, DuckingWindow};
 pub use captions_burn::{export_ass_subtitles, parse_ass_subtitles, wrap_caption_lines};
 pub use conform::{export_cmx3600_edl, parse_cmx3600_edl, EdlEvent};
 pub use edl_reconform::{reconform_sequence, ReconformAction, ReconformDelta, ReconformReport};
@@ -38,6 +41,7 @@ pub use model::{
 };
 pub use motion_path::{BezierControlPoint, MotionPose, SpatialMotionPath};
 pub use multicam::{AngleCut, MulticamAngle, MulticamBank};
+pub use multicam_sync::{build_synced_multicam_bank, CameraSlateSpec};
 pub use nested_flatten::{flatten_root_sequence, FlattenedSpan};
 pub use ops::{
     apply_jl_cut, create_nested_sequence, extract_clip, insert_clip, lift_clip, overwrite_clip,
