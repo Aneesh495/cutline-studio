@@ -3,6 +3,7 @@
 
 pub mod buffer;
 pub mod clarity_detail;
+pub mod color_balance_match;
 pub mod curves;
 pub mod curves_lab;
 pub mod demosaic;
@@ -28,6 +29,7 @@ pub mod vignette_grain;
 
 pub use buffer::PhotoBuffer;
 pub use clarity_detail::{apply_clarity_and_halation, ClarityAndOrtonParams};
+pub use color_balance_match::{compute_channel_stats, match_shot_color_statistics, ChannelStats};
 pub use curves::{ChannelCurves, CurvePoint, SplineCurve};
 pub use curves_lab::{adjust_oklch_pixel, linear_srgb_to_oklab, oklab_to_linear_srgb};
 pub use demosaic::{demosaic_bayer_malvar, BayerPattern, RawSensorFrame};
