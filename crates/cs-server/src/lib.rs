@@ -2,6 +2,7 @@
 
 pub mod batch_routes;
 pub mod routes_ext;
+pub mod session_routes;
 
 use cs_core::{ColorSpace, CutlineError, MediaId, Result};
 use cs_jobs::{run_or_resume_video_export, ExportJobRequest, ExportPresetKind};
@@ -465,6 +466,35 @@ fn handle_request(
             let mut st = state.lock().unwrap();
             let closed = batch_routes::close_root_gaps_in_project(&mut st.project)?;
             respond_json(req, &serde_json::json!({ "ok": true, "closed_duration": closed, "project": st.project }))
+        }
+        (Method::Get, "/api/chapters") => {
+            let st = state.lock().unwrap();
+            let data = session_routes::build_chapters_json(&st.project)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "data": data }))
+        }
+        (Method::Get, "/api/delivery/ladder") => {
+            let st = state.lock().unwrap();
+            let data = session_routes::build_delivery_ladder_json(&st.project)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "data": data }))
+        }
+        (Method::Get, "/api/otio/validate") => {
+            let st = state.lock().unwrap();
+            let data = session_routes::build_otio_validation_json(&st.project)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "data": data }))
+        }
+        (Method::Get, "/api/palette/extract") => {
+            let frame_idx = parse_query_u64(query, "frame").unwrap_or(0);
+            let mut st = state.lock().unwrap();
+            let proj = st.project.clone();
+            let gpu_ptr = st.gpu.take();
+            let res = session_routes::extract_frame_palette_json(
+                &proj,
+                frame_idx,
+                gpu_ptr.as_ref(),
+                &mut st.tile_cache,
+            );
+            st.gpu = gpu_ptr;
+            respond_json(req, &serde_json::json!({ "ok": true, "palette": res? }))
         }
         (Method::Post, "/api/export") => {
             let body: ExportBody = serde_json::from_slice(&read_body(req)?)?;
