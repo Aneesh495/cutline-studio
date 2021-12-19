@@ -134,3 +134,41 @@ export async function fetchMediaDiagnostics(): Promise<{
 }> {
   return requestJson("/api/media/diagnostics");
 }
+
+export async function fetchChapters(): Promise<{
+  ok: boolean;
+  data: {
+    chapters: Array<{ index: number; formatted_hms: string; label: string; timestamp_sec: number }>;
+    youtube: string;
+    webvtt: string;
+  };
+}> {
+  return requestJson("/api/chapters");
+}
+
+export async function fetchDeliveryLadder(): Promise<{
+  ok: boolean;
+  data: {
+    ladder: {
+      sequence_duration_sec: number;
+      total_estimated_bytes: number;
+      rungs: Array<{
+        preset: string;
+        width: number;
+        height: number;
+        target_video_kbps: number;
+        audio_kbps: number;
+        estimated_bytes: number;
+      }>;
+    };
+  };
+}> {
+  return requestJson("/api/delivery/ladder");
+}
+
+export async function fetchPaletteSwatches(frame: number): Promise<{
+  ok: boolean;
+  palette: { frame: number; swatches: Array<{ hex: string; weight: number }> };
+}> {
+  return requestJson(`/api/palette/extract?frame=${frame}`);
+}

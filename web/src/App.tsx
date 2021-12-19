@@ -13,6 +13,7 @@ import {
 import { AudioMasterPanel } from "./components/AudioMasterPanel";
 import { AudioMixerPanel } from "./components/AudioMixerPanel";
 import { BatchQueuePanel } from "./components/BatchQueuePanel";
+import { CameraRawDevelopPanel } from "./components/CameraRawDevelopPanel";
 import { ColorWheelsPanel } from "./components/ColorWheelsPanel";
 import { ConformAndMacroPanel } from "./components/ConformAndMacroPanel";
 import { DiagnosticsModal } from "./components/DiagnosticsModal";
@@ -23,14 +24,17 @@ import { KeyframeCurveEditorPanel } from "./components/KeyframeCurveEditorPanel"
 import { KeyframesPanel } from "./components/KeyframesPanel";
 import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
 import { MediaBrowserPanel } from "./components/MediaBrowserPanel";
+import { MulticamAndHistoryPanel } from "./components/MulticamAndHistoryPanel";
 import { NodeGraphEditorPanel } from "./components/NodeGraphEditorPanel";
 import { PhotoDevelopPanel } from "./components/PhotoDevelopPanel";
 import { ProxyAndRelinkPanel } from "./components/ProxyAndRelinkPanel";
 import { ScopesPanel } from "./components/ScopesPanel";
 import { ScopesProPanel } from "./components/ScopesProPanel";
+import { ShotMatchAndChaptersPanel } from "./components/ShotMatchAndChaptersPanel";
 import { SubtitlesAndCaptionsPanel } from "./components/SubtitlesAndCaptionsPanel";
 import { TimelinePanel } from "./components/TimelinePanel";
 import { useStudioHotkeys } from "./hooks/useStudioHotkeys";
+import { formatSmpteTimecode } from "./utils/timecode";
 import type { Clip, PhotoEditStack, ProjectResponse, ScopesResponse } from "./types";
 
 export const App: React.FC = () => {
@@ -313,7 +317,7 @@ export const App: React.FC = () => {
             <div className="panel-header">
               <span>PROGRAM MONITOR ({rootSeq.name})</span>
               <span className="timecode-readout">
-                {scopesState?.timecode ?? "00:00:00;00"} | Frame {currentFrame}
+                {scopesState?.timecode ?? formatSmpteTimecode(currentFrame, rootSeq.timebase)} | Frame {currentFrame}
               </span>
             </div>
             <div className="monitor-viewport">
@@ -368,6 +372,7 @@ export const App: React.FC = () => {
           {workspaceTab === "photo" && (
             <>
               <PhotoDevelopPanel />
+              <CameraRawDevelopPanel onStatus={setStatusMsg} />
               <BatchQueuePanel />
               <MediaBrowserPanel media={mediaList} onRelinked={() => void loadAll()} />
             </>
@@ -375,6 +380,7 @@ export const App: React.FC = () => {
           {workspaceTab === "effects" && (
             <>
               <EffectsRackPanel />
+              <MulticamAndHistoryPanel undoLabels={projState.undo_labels} />
               <ScopesProPanel scopes={scopesState?.scopes ?? null} />
             </>
           )}
@@ -394,6 +400,14 @@ export const App: React.FC = () => {
                   setProjState((prev) => (prev ? { ...prev, project: nextProj } : prev));
                   setCacheBust((b) => b + 1);
                   setStatusMsg(msg);
+                }}
+              />
+              <ShotMatchAndChaptersPanel
+                currentFrame={currentFrame}
+                fps={fps}
+                onJumpFrame={(f) => {
+                  setPlaying(false);
+                  setCurrentFrame(f);
                 }}
               />
               <ProxyAndRelinkPanel media={mediaList} />
