@@ -6,7 +6,7 @@ use cs_color::{
     apply_aces_gamut_compress, extract_dominant_palette, invert_cube_lut_3d, CubeLut,
     GamutCompressConfig, PrinterLights,
 };
-use cs_core::{AlphaMode, ColorSpace, Dimensions, Rational64, Result, Timebase};
+use cs_core::{AlphaMode, ColorSpace, Dimensions, Result, Timebase};
 use cs_effects::{apply_film_light_leak, apply_turbulence_displacement, DisplacementParams, LightLeakParams};
 use cs_jobs::{plan_delivery_ladder, ExportPresetKind};
 use cs_media::{read_bwf_bext, write_bwf_pcm16, write_exr_half_rgba, inspect_exr_header, BwfBextMetadata, NclcColorAtom};
