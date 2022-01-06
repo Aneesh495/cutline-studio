@@ -13,6 +13,7 @@ pub mod dodge_burn_mask;
 pub mod geometry;
 pub mod hdr_tonemap;
 pub mod heal;
+pub mod lens_profile_db;
 pub mod morphology;
 pub mod optics;
 pub mod panorama;
@@ -42,6 +43,7 @@ pub use geometry::{
 };
 pub use hdr_tonemap::durand_local_tonemap;
 pub use heal::{apply_heal_strokes, evaluate_local_mask};
+pub use lens_profile_db::{builtin_lens_profiles, find_closest_lens_profile, CinemaLensProfile};
 pub use morphology::{apply_clahe_luma, guided_refine_mask};
 pub use optics::{apply_lens_correction, LensCorrectionParams};
 pub use panorama::stitch_horizontal_panorama;
