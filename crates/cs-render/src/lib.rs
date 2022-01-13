@@ -23,6 +23,7 @@ pub mod transitions;
 pub mod vector_shapes_ext;
 pub mod vector_title;
 pub mod wgsl_color_kernels;
+pub mod wgsl_effects_kernels;
 pub mod wgsl_kernels_ext;
 pub mod wgsl_shaders;
 
@@ -59,6 +60,7 @@ pub use vector_title::{
     LinearGradientSpec, RoundedRectSpec,
 };
 pub use wgsl_color_kernels::validate_color_wgsl_sources;
+pub use wgsl_effects_kernels::validate_fx_wgsl_sources;
 pub use wgsl_kernels_ext::{
     validate_extended_wgsl_sources, GpuBlendUniforms, GpuChromaKeyUniforms, GpuHistogramParams,
 };
