@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { AudioMeterReport } from "../types";
+import { computePanGains, loudnessMakeupDb } from "../utils/audioMath";
 
 interface AudioMasterPanelProps {
   meters: AudioMeterReport | null;
@@ -11,16 +12,21 @@ export const AudioMasterPanel: React.FC<AudioMasterPanelProps> = ({ meters }) =>
   const [eqLowDb, setEqLowDb] = useState<number>(1.5);
   const [eqMidDb, setEqMidDb] = useState<number>(0.5);
   const [eqAirDb, setEqAirDb] = useState<number>(2.0);
+  const [stereoPan, setStereoPan] = useState<number>(0.0);
 
   const curveY = (db: number) => 55 - db * 4.5;
   const eqPath = `M 15 ${curveY(0)} Q 70 ${curveY(eqLowDb)} 135 ${curveY(eqMidDb)} T 280 ${curveY(eqAirDb)}`;
+  const makeup = loudnessMakeupDb(meters?.integrated_lufs ?? -18, targetLufs);
+  const [gainL, gainR] = computePanGains(stereoPan);
 
   return (
     <section className="panel audio-master-panel" aria-label="Broadcast Mastering EQ & Sidechain">
       <div className="panel-header">
         <span>BROADCAST MASTERING EQ & STEM DUCKING</span>
         <span className="muted-tag">
-          Current: {meters ? `${meters.integrated_lufs.toFixed(1)} LUFS` : "-- LUFS"}
+          Current: {meters ? `${meters.integrated_lufs.toFixed(1)} LUFS` : "-- LUFS"} (Makeup:{" "}
+          {makeup.gainDb >= 0 ? "+" : ""}
+          {makeup.gainDb.toFixed(1)} dB | L/R {gainL.toFixed(2)}/{gainR.toFixed(2)})
         </span>
       </div>
 
@@ -84,6 +90,17 @@ export const AudioMasterPanel: React.FC<AudioMasterPanelProps> = ({ meters }) =>
             step={0.5}
             value={eqMidDb}
             onChange={(e) => setEqMidDb(parseFloat(e.target.value))}
+          />
+        </label>
+        <label className="slider-row">
+          <span>Bus Stereo Pan ({stereoPan.toFixed(2)})</span>
+          <input
+            type="range"
+            min={-1}
+            max={1}
+            step={0.05}
+            value={stereoPan}
+            onChange={(e) => setStereoPan(parseFloat(e.target.value))}
           />
         </label>
       </div>
