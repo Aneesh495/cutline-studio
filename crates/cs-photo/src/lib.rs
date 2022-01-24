@@ -24,6 +24,7 @@ pub mod presets_builtin;
 pub mod raw_develop;
 pub mod red_eye;
 pub mod retouch;
+pub mod skin_tone_preserve;
 pub mod spot_heal_patch;
 pub mod stitch_hdr;
 pub mod tone_eq;
@@ -62,6 +63,7 @@ pub use retouch::{
     apply_dodge_and_burn, decompose_frequency_separation, recombine_frequency_separation,
     DodgeBurnStroke,
 };
+pub use skin_tone_preserve::{apply_skin_tone_protection, skin_hue_weight, SkinProtectionParams};
 pub use spot_heal_patch::find_best_heal_source_offset;
 pub use stitch_hdr::merge_exposure_brackets;
 pub use tone_eq::{apply_zone_tone_equalizer, ZoneToneEqualizer};
