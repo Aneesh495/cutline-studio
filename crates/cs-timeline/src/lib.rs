@@ -9,6 +9,7 @@ pub mod conform;
 pub mod edl_reconform;
 pub mod effects;
 pub mod keyframes;
+pub mod loudness_track_plan;
 pub mod masks;
 pub mod model;
 pub mod motion_path;
@@ -37,6 +38,7 @@ pub use conform::{export_cmx3600_edl, parse_cmx3600_edl, EdlEvent};
 pub use edl_reconform::{reconform_sequence, ReconformAction, ReconformDelta, ReconformReport};
 pub use effects::{AudioEffectKind, EffectInstance, VideoEffectKind};
 pub use keyframes::{ClipTransform, Easing, Keyframe, KeyframeTrack};
+pub use loudness_track_plan::{normalize_sequence_clip_gains, ClipGainTrimSuggestion, LoudnessStandard};
 pub use masks::{evaluate_clip_mask, ClipMask, ClipMaskShape};
 pub use model::{
     Clip, ClipKind, GeneratorKind, Marker, MediaEntry, MediaRole, Project, Sequence, Track,
