@@ -15,6 +15,7 @@ pub mod noise_procedural;
 pub mod particles;
 pub mod stabilize;
 pub mod stylize;
+pub mod tilt_shift;
 pub mod warp;
 
 pub use blur::{
@@ -39,6 +40,7 @@ pub use stylize::{
     apply_chromatic_aberration, apply_clarity_highpass, apply_film_grain_and_halation,
     FilmGrainParams,
 };
+pub use tilt_shift::{apply_tilt_shift_blur, TiltShiftParams};
 pub use warp::{
     apply_corner_pin, apply_track_matte, apply_wave_warp, CornerPinQuad, TrackMatteMode,
     WaveWarpParams,
