@@ -10,6 +10,7 @@ pub mod edl_reconform;
 pub mod effects;
 pub mod keyframes;
 pub mod loudness_track_plan;
+pub mod markers_io;
 pub mod masks;
 pub mod model;
 pub mod motion_path;
@@ -39,6 +40,7 @@ pub use edl_reconform::{reconform_sequence, ReconformAction, ReconformDelta, Rec
 pub use effects::{AudioEffectKind, EffectInstance, VideoEffectKind};
 pub use keyframes::{ClipTransform, Easing, Keyframe, KeyframeTrack};
 pub use loudness_track_plan::{normalize_sequence_clip_gains, ClipGainTrimSuggestion, LoudnessStandard};
+pub use markers_io::{export_markers_csv, import_markers_csv};
 pub use masks::{evaluate_clip_mask, ClipMask, ClipMaskShape};
 pub use model::{
     Clip, ClipKind, GeneratorKind, Marker, MediaEntry, MediaRole, Project, Sequence, Track,
