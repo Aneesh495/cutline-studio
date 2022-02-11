@@ -16,6 +16,7 @@ import { BatchQueuePanel } from "./components/BatchQueuePanel";
 import { CameraRawDevelopPanel } from "./components/CameraRawDevelopPanel";
 import { ColorWheelsPanel } from "./components/ColorWheelsPanel";
 import { ConformAndMacroPanel } from "./components/ConformAndMacroPanel";
+import { ConformDiffAndExportModal } from "./components/ConformDiffAndExportModal";
 import { DiagnosticsModal } from "./components/DiagnosticsModal";
 import { EffectsRackPanel } from "./components/EffectsRackPanel";
 import { ExportModal } from "./components/ExportModal";
@@ -411,6 +412,7 @@ export const App: React.FC = () => {
                 }}
               />
               <ProxyAndRelinkPanel media={mediaList} />
+              <ConformDiffAndExportModal />
               <BatchQueuePanel />
             </>
           )}
