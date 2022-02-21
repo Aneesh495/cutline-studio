@@ -6,6 +6,7 @@ pub mod audio_resample_wav;
 pub mod exif_full;
 pub mod exr_multilayer;
 pub mod image_io;
+pub mod image_resize;
 pub mod lut_io;
 pub mod mov_atom_builder;
 pub mod mov_prores_header;
@@ -33,6 +34,7 @@ pub use audio_resample_wav::{read_wav_f32, write_wav_f32};
 pub use exif_full::{parse_tiff_exif_block, ExifSummary};
 pub use exr_multilayer::{f16_bits_to_f32, f32_to_f16_bits, inspect_exr_header, write_exr_half_rgba, ExrInspectionReport};
 pub use image_io::{load_image, save_image, ImageExportFormat, ImageSaveOptions};
+pub use image_resize::{resize_bicubic_linear, BicubicKernel};
 pub use lut_io::parse_3dl_lut;
 pub use mov_atom_builder::{
     scan_bmff_top_boxes, scrub_mp4_top_privacy_file, strip_bmff_privacy_boxes, TopLevelBox,
