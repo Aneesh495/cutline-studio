@@ -20,6 +20,7 @@ pub mod ocio_parser;
 pub mod printer_lights;
 pub mod scrambling_hald;
 pub mod spectral;
+pub mod spectral_match;
 pub mod tonemap;
 pub mod transfer;
 
@@ -46,5 +47,6 @@ pub use ocio_parser::{export_ocio_yaml, parse_ocio_yaml, OcioDocument};
 pub use printer_lights::{apply_print_density_curve, PrinterLights};
 pub use scrambling_hald::invert_cube_lut_3d;
 pub use spectral::{blackbody_to_srgb, cie_1931_cmf, integrate_blackbody_xyz, planckian_spd};
+pub use spectral_match::{cct_to_xyz_whitepoint, compute_bradford_adaptation_matrix};
 pub use tonemap::{tone_map_rgb, ToneMapper};
 pub use transfer::{eotf_channel, eotf_rgb, oetf_channel, oetf_rgb};
