@@ -13,6 +13,7 @@ pub mod lut_nodes;
 pub mod mirror_tile;
 pub mod noise_procedural;
 pub mod particles;
+pub mod split_tone_film;
 pub mod stabilize;
 pub mod stylize;
 pub mod tilt_shift;
@@ -33,6 +34,7 @@ pub use lut_nodes::{GradeNode, GradeNodeGraph, GradeNodeOp};
 pub use mirror_tile::{apply_kaleidoscope_mirror, KaleidoscopeParams};
 pub use noise_procedural::{fbm_2d, render_fbm_cloud_layer, value_noise_2d, worley_cellular_2d};
 pub use particles::{render_particles_overlay, ParticleConfig, ParticlePreset};
+pub use split_tone_film::{apply_film_split_tone, SplitToneFilmParams};
 pub use stabilize::{
     estimate_frame_motion_2d, smooth_trajectory_2d, stabilize_sequence, Motion2D, StabilizeConfig,
 };
