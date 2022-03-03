@@ -1,6 +1,7 @@
 //! Resumable export job coordinator, export presets, disk headroom checks,
 //! cancellation/resume checkpoints, and repeat export verification.
 
+pub mod asset_fingerprint;
 pub mod batch;
 pub mod checkpoint;
 pub mod crash_recovery;
@@ -15,6 +16,9 @@ pub mod transcode_batch;
 pub mod watch_folder;
 pub mod webhook_notify;
 
+pub use asset_fingerprint::{
+    verify_project_media_digests, AssetFingerprintAuditEntry, ProjectMediaIntegrityReport,
+};
 pub use batch::{run_batch_export, BatchExportSummary, PhotoBatchExportItem};
 pub use checkpoint::{ExportJobCheckpoint, JobStatus};
 pub use crash_recovery::{audit_export_staging_dir, RecoveryAuditReport};
