@@ -8,6 +8,7 @@ pub mod crash_recovery;
 pub mod delivery_manifest;
 pub mod disk_monitor;
 pub mod exporter;
+pub mod preflight;
 pub mod presets;
 pub mod qc;
 pub mod render_farm_ledger;
@@ -30,6 +31,7 @@ pub use exporter::{
     run_or_resume_video_export, verify_repeat_export_determinism, ExportJobRequest,
     ExportJobResult,
 };
+pub use preflight::{run_export_preflight, PreflightCheckResult};
 pub use presets::{ExportPreset, ExportPresetKind};
 pub use qc::{run_delivery_qc, DeliveryQcReport};
 pub use render_farm_ledger::{
