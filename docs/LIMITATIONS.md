@@ -1,0 +1,7 @@
+# Known Limitations and Scope Boundaries
+
+1. **Software H.264 Baseline/Constrained Encoding in Embedded Codec**: Built-in pure-Rust MP4 creation encodes H.264 via `openh264` and uncompressed/PCM WAV or AAC-compatible structures without relying on external proprietary libraries. Hardware NVENC/VideoToolbox HEVC/ProRes mezzanine encode requires optional external tooling.
+2. **OpenEXR Compression Variants**: `cs-media::exr_multilayer` reads and writes uncompressed OpenEXR 2.0 `HALF` scanline data deterministically. ZIP/PIZ/DWAA/DWAB tiled OpenEXR compression variants are out of scope in the pure-Rust path.
+3. **Browser vs Native Video Decode**: Preview transport in the web studio shell streams server-rendered PNG frames (`/api/render/frame`) alongside precomputed waveform mipmaps and colorimetric scopes (`/api/render/scopes`) rather than decoding raw camera RAW streams in browser WebAssembly.
+4. **OTIO and FCPXML Effect Parity**: Complex proprietary shader stacks or custom procedural generator settings unsupported by external NLE XML/OTIO schemas are documented explicitly in `OtioExchangeReport.unsupported_effects` rather than silently dropped.
+5. **Subtitle Font Rasterizer Fallback**: When OS system TrueType/OpenType font lookup is unavailable on headless containers, Cutline falls back to its crisp built-in deterministic 5x7 glyph bitmap renderer (`DiagnosticCode::FontFallbackUsed`).

@@ -1,0 +1,30 @@
+{
+  "experiment_1_rational_vs_float_drift": {
+    "frames_tested": 108000,
+    "float64_max_drift_sec": 3.4406184568069875e-09,
+    "rational64_max_drift_sec": 0.0,
+    "checkpoints": [
+      {
+        "frame": 1800,
+        "float64_err_samples_48khz": 5.7980287238024175e-08,
+        "rational64_err_samples_48khz": 0.0
+      },
+      {
+        "frame": 17982,
+        "float64_err_samples_48khz": 6.71207089908421e-07,
+        "rational64_err_samples_48khz": 0.0
+      },
+      {
+        "frame": 54000,
+        "float64_err_samples_48khz": 0.00012517193681560457,
+        "rational64_err_samples_48khz": 0.0
+      },
+      {
+        "frame": 108000,
+        "float64_err_samples_48khz": 9.102222975343466e-05,
+        "rational64_err_samples_48khz": 0.0
+      }
+    ]
+  },
+  "experiment_2_acceptance_metrics": {}
+}
