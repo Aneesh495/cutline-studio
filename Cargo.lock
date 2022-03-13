@@ -498,6 +498,7 @@ dependencies = [
  "clap",
  "cs-color",
  "cs-core",
+ "cs-effects",
  "cs-jobs",
  "cs-media",
  "cs-otio",
@@ -634,6 +635,7 @@ version = "0.1.0"
 dependencies = [
  "cs-color",
  "cs-core",
+ "cs-effects",
  "cs-jobs",
  "cs-media",
  "cs-otio",
@@ -683,6 +685,7 @@ dependencies = [
  "chrono",
  "cs-color",
  "cs-core",
+ "cs-effects",
  "cs-jobs",
  "cs-media",
  "cs-otio",
