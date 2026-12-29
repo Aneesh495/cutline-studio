@@ -6,6 +6,8 @@ license.workspace = true
 
 [dependencies]
 cs-core = { path = "../cs-core" }
+cs-color = { path = "../cs-color" }
+cs-photo = { path = "../cs-photo" }
 cs-timeline = { path = "../cs-timeline" }
 serde.workspace = true
 serde_json.workspace = true
