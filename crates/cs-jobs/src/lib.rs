@@ -3,6 +3,7 @@
 
 pub mod batch;
 pub mod checkpoint;
+pub mod crash_recovery;
 pub mod delivery_manifest;
 pub mod disk_monitor;
 pub mod exporter;
@@ -14,6 +15,7 @@ pub mod watch_folder;
 
 pub use batch::{run_batch_export, BatchExportSummary, PhotoBatchExportItem};
 pub use checkpoint::{ExportJobCheckpoint, JobStatus};
+pub use crash_recovery::{audit_export_staging_dir, RecoveryAuditReport};
 pub use delivery_manifest::{write_delivery_manifest, DeliveryAssetRecord, DeliveryPackageManifest};
 pub use disk_monitor::{
     check_disk_headroom, collect_project_bundle, CollectBundleSummary, DiskHeadroomReport,
