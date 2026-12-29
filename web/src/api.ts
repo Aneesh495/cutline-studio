@@ -84,3 +84,53 @@ export function postExportJob(preset: string, proxyMode: boolean): Promise<{ ok:
 export function fetchNotices(): Promise<{ ok: boolean; notices_markdown: string; codec_status: unknown }> {
   return requestJson<{ ok: boolean; notices_markdown: string; codec_status: unknown }>("/api/notices");
 }
+export async function fetchAnalytics(): Promise<import("./types").AnalyticsResponse> {
+  return requestJson<import("./types").AnalyticsResponse>("/api/analytics");
+}
+
+export async function fetchPresetCatalog(): Promise<{
+  ok: boolean;
+  catalog: { presets: import("./types").PresetCatalogItem[] };
+}> {
+  return requestJson("/api/presets");
+}
+
+export async function postSearchClips(query: string): Promise<{
+  ok: boolean;
+  search: { query: string; matches: import("./types").ClipSearchMatch[] };
+}> {
+  return requestJson("/api/search", {
+    method: "POST",
+    body: JSON.stringify({ query }),
+  });
+}
+
+export async function postRunMacro(script: string): Promise<{
+  ok: boolean;
+  macro: { parsed_commands: number; executed_commands: number };
+  project: import("./types").Project;
+}> {
+  return requestJson("/api/macro", {
+    method: "POST",
+    body: JSON.stringify({ script }),
+  });
+}
+
+export async function postCloseGaps(): Promise<{
+  ok: boolean;
+  closed_duration: import("./types").Rational64;
+  project: import("./types").Project;
+}> {
+  return requestJson("/api/gaps/close", { method: "POST" });
+}
+
+export async function fetchExchangeBundle(): Promise<import("./types").ExchangeBundleResponse> {
+  return requestJson("/api/exchange/bundle");
+}
+
+export async function fetchMediaDiagnostics(): Promise<{
+  ok: boolean;
+  diagnostics: Record<string, unknown>;
+}> {
+  return requestJson("/api/media/diagnostics");
+}

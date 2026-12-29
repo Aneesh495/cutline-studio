@@ -11,14 +11,19 @@ import {
   postUndo,
 } from "./api";
 import { AudioMixerPanel } from "./components/AudioMixerPanel";
+import { BatchQueuePanel } from "./components/BatchQueuePanel";
 import { ColorWheelsPanel } from "./components/ColorWheelsPanel";
+import { ConformAndMacroPanel } from "./components/ConformAndMacroPanel";
 import { DiagnosticsModal } from "./components/DiagnosticsModal";
+import { EffectsRackPanel } from "./components/EffectsRackPanel";
 import { ExportModal } from "./components/ExportModal";
 import { InspectorPanel } from "./components/InspectorPanel";
 import { KeyframesPanel } from "./components/KeyframesPanel";
 import { MediaBrowserPanel } from "./components/MediaBrowserPanel";
+import { NodeGraphEditorPanel } from "./components/NodeGraphEditorPanel";
 import { PhotoDevelopPanel } from "./components/PhotoDevelopPanel";
 import { ScopesPanel } from "./components/ScopesPanel";
+import { ScopesProPanel } from "./components/ScopesProPanel";
 import { TimelinePanel } from "./components/TimelinePanel";
 import type { Clip, PhotoEditStack, ProjectResponse, ScopesResponse } from "./types";
 
@@ -32,7 +37,9 @@ export const App: React.FC = () => {
     null
   );
   const [activeTool, setActiveTool] = useState<"select" | "razor" | "ripple">("select");
-  const [workspaceTab, setWorkspaceTab] = useState<"edit" | "color" | "photo" | "audio">("edit");
+  const [workspaceTab, setWorkspaceTab] = useState<
+    "edit" | "color" | "photo" | "effects" | "audio" | "conform"
+  >("edit");
   const [exportOpen, setExportOpen] = useState<boolean>(false);
   const [diagOpen, setDiagOpen] = useState<boolean>(false);
   const [statusMsg, setStatusMsg] = useState<string>("Ready");
@@ -239,7 +246,7 @@ export const App: React.FC = () => {
 
         <div className="top-controls">
           <div className="tool-group" role="tablist" aria-label="Workspace Tabs">
-            {(["edit", "color", "photo", "audio"] as const).map((tab) => (
+            {(["edit", "color", "photo", "effects", "audio", "conform"] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -363,17 +370,22 @@ export const App: React.FC = () => {
           )}
           {workspaceTab === "color" && (
             <>
+              <NodeGraphEditorPanel />
               <ColorWheelsPanel />
-              <ScopesPanel
-                scopes={scopesState?.scopes ?? null}
-                meters={scopesState?.audio_meters ?? null}
-              />
+              <ScopesProPanel scopes={scopesState?.scopes ?? null} />
             </>
           )}
           {workspaceTab === "photo" && (
             <>
               <PhotoDevelopPanel />
+              <BatchQueuePanel />
               <MediaBrowserPanel media={mediaList} onRelinked={() => void loadAll()} />
+            </>
+          )}
+          {workspaceTab === "effects" && (
+            <>
+              <EffectsRackPanel />
+              <ScopesProPanel scopes={scopesState?.scopes ?? null} />
             </>
           )}
           {workspaceTab === "audio" && (
@@ -381,6 +393,18 @@ export const App: React.FC = () => {
               tracks={rootSeq.tracks}
               meters={scopesState?.audio_meters ?? null}
             />
+          )}
+          {workspaceTab === "conform" && (
+            <>
+              <ConformAndMacroPanel
+                onProjectMutated={(nextProj, msg) => {
+                  setProjState((prev) => (prev ? { ...prev, project: nextProj } : prev));
+                  setCacheBust((b) => b + 1);
+                  setStatusMsg(msg);
+                }}
+              />
+              <BatchQueuePanel />
+            </>
           )}
         </section>
 
