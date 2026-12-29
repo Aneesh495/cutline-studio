@@ -1,0 +1,18 @@
+digraph ProxyRelinkLifecycle {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Master [label="Master Asset\n(master_path + sha256)"];
+  Proxy [label="Proxy Asset\n(proxy_path + proxy_sha256)"];
+  Preview [label="Interactive Preview\n(PREVIEW: PROXY)"];
+  Offline [label="Master Missing\n(MediaOffline Error)"];
+  Relink [label="relink_media_asset\n(SHA-256 Identity Check)"];
+  Export [label="Master Final Export\n(PREVIEW: MASTER -> MP4/WAV)"];
+
+  Master -> Proxy [label="generate_proxy_asset"];
+  Proxy -> Preview;
+  Master -> Offline [label="file moved/unmounted"];
+  Offline -> Export [color="#ef4444", label="blocked"];
+  Offline -> Relink -> Export [color="#22c55e", label="identity verified"];
+}

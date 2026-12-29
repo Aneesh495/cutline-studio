@@ -1,0 +1,14 @@
+digraph PhotoEditStack {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Raw [label="Source Photo / Bayer CFA\n(Optional Malvar Demosaic)"];
+  Heal [label="Masked Heal & Retouch\n(Frequency-separated patch)"];
+  Geom [label="Crop, Straighten & Homography\n(Lanczos3 / Bilinear)"];
+  Tone [label="Linear Exposure, WB & Local Masks\n(Radial / Gradient / Brush)"];
+  Curves [label="Fritsch-Carlson Curves & 3D LUT"];
+  Out [label="Color-Managed Output\n(Privacy EXIF Scrubbed)"];
+
+  Raw -> Heal -> Geom -> Tone -> Curves -> Out;
+}

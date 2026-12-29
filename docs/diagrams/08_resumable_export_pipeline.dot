@@ -1,0 +1,19 @@
+digraph ExportCheckpoints {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Preflight [label="Preflight Checks\n(ConfigVersion, Masters Online, Disk Budget)"];
+  ChunkLoop [label="Chunked Frame Render\n(completed_frames += chunk_size)"];
+  Ckpt [label="Atomic Checkpoint Save\n(job.checkpoint.json)"];
+  Cancel [label="Cancelled / Fault\n(JobCancelled @ checkpoint)"];
+  Mux [label="OpenH264 MP4 Mux + WAV Audio Mix\n(Privacy EXIF Scrub)"];
+  QC [label="Delivery QC & Repeat Hash Check"];
+
+  Preflight -> ChunkLoop;
+  ChunkLoop -> Ckpt;
+  Ckpt -> Cancel [style=dashed, label="interrupt"];
+  Cancel -> ChunkLoop [label="resume"];
+  Ckpt -> Mux [label="all frames done"];
+  Mux -> QC;
+}

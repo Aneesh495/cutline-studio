@@ -1,0 +1,15 @@
+digraph OtioEdlExchange {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Proj [label="Cutline Project\n(Rational64, SpeedCurve, Masks, PhotoStack)"];
+  Otio [label="OpenTimelineIO (.otio)\nTimeline.1 / Track.1 / Clip.1 / Gap.1"];
+  Edl [label="CMX 3600 EDL\n(Drop-Frame / NDF Reels)"];
+  Fcpxml [label="FCPXML v1.10\n(Spine Asset Clips)"];
+  Report [label="UnsupportedEffectReport\n(Explicit Diagnostic Metadata)"];
+
+  Proj -> Otio -> Report;
+  Proj -> Edl;
+  Proj -> Fcpxml;
+}

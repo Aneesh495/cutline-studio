@@ -1,0 +1,16 @@
+digraph TimelineOperations {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#131822", fontcolor="#e2e8f0", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  Action [label="EditAction\n(Insert, Ripple, Roll, Razor, J/L Cut)"];
+  Validate [label="Domain Invariant Check\n(Negative Trim & Cycle Guard)"];
+  Wal [label="WAL Append\n(project.wal.jsonl)"];
+  Undo [label="UndoStack Entry\n(Before/After SHA-256)"];
+  Invalidate [label="Dirty Tile Invalidation\n(compute_dirty_tiles_for_clip_edit)"];
+
+  Action -> Validate;
+  Validate -> Wal [label="valid"];
+  Wal -> Undo;
+  Undo -> Invalidate;
+}
