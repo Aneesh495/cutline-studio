@@ -8,6 +8,7 @@ pub mod image_io;
 pub mod lut_io;
 pub mod mov_prores_header;
 pub mod mp4;
+pub mod mp4_dash_init;
 pub mod mux_av;
 pub mod mxf_op1a_lite;
 pub mod privacy;
@@ -34,6 +35,7 @@ pub use mp4::{
     decode_mp4_h264_frames, encode_h264_mp4, probe_external_ffmpeg, CodecBackendStatus,
     Mp4EncodeOptions,
 };
+pub use mp4_dash_init::{encode_fmp4_fragment, write_fmp4_fragments_file, Fmp4FragmentSpec};
 pub use mux_av::encode_av_mp4;
 pub use mxf_op1a_lite::{inspect_mxf_op1a, write_mxf_op1a_lite, MxfOp1aMetadata};
 pub use privacy::{
