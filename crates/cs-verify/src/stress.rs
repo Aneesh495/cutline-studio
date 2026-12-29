@@ -102,6 +102,20 @@ mod tests {
         let _ = PhotoBuffer::new(4, 4, ColorSpace::Srgb, AlphaMode::Opaque).unwrap();
         let _ = Dimensions::HD_1080P;
         let _ = HashMap::<String, String>::new();
+
+        // 5. Newly added color, effects, photo, scope, matte, queue, and batch server checks
+        let test_buf = PhotoBuffer::new_filled(32, 32, [0.4, 0.5, 0.6, 1.0], ColorSpace::Srgb, AlphaMode::Straight);
+        let _presets = cs_photo::builtin_photo_presets();
+        let _upright = cs_photo::estimate_auto_upright(&test_buf);
+        let _eq = cs_photo::apply_zone_tone_equalizer(&test_buf, &cs_photo::ZoneToneEqualizer::default());
+        let crt = cs_effects::apply_glitch_crt(&test_buf, cs_effects::GlitchCrtParams::default());
+        let _bloom = cs_effects::apply_optical_bloom(&crt, cs_effects::BloomParams::default());
+        let _kaleid = cs_effects::apply_kaleidoscope_mirror(&crt, cs_effects::KaleidoscopeParams::default());
+        let _parade = cs_render::render_rgb_parade_image(&test_buf, cs_render::ScopeRenderConfig::default());
+        let _matte = cs_render::refine_alpha_matte(&test_buf, cs_render::MatteRefineParams::default());
+        let spans = cs_timeline::flatten_root_sequence(&proj).unwrap();
+        assert!(!spans.is_empty());
+
         let _ = fs::remove_dir_all(&dir);
     }
 }

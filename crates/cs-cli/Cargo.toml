@@ -11,6 +11,7 @@ path = "src/main.rs"
 [dependencies]
 cs-core = { path = "../cs-core" }
 cs-color = { path = "../cs-color" }
+cs-effects = { path = "../cs-effects" }
 cs-photo = { path = "../cs-photo" }
 cs-timeline = { path = "../cs-timeline" }
 cs-undo = { path = "../cs-undo" }

@@ -1,5 +1,7 @@
 //! Cutline Studio CLI entrypoint (`cutline`).
 
+mod bench_cmd;
+mod collect_cmd;
 mod extra_cmds;
 
 use clap::{Parser, Subcommand};
@@ -126,6 +128,27 @@ enum Commands {
     Probe {
         #[arg(long)]
         media: PathBuf,
+    },
+    /// Benchmark GPU/CPU compositor throughput, LUT evaluation, and bloom shaders
+    Benchmark {
+        #[arg(long, default_value = "data/demo-project/project.cutline.json")]
+        project: PathBuf,
+        #[arg(long, default_value_t = 30)]
+        frames: u32,
+    },
+    /// Collect and package online project media assets into a portable studio bundle
+    Collect {
+        #[arg(long)]
+        project: PathBuf,
+        #[arg(long)]
+        out_dir: PathBuf,
+    },
+    /// Migrate an older Cutline project JSON schema forward and validate invariants
+    Migrate {
+        #[arg(long)]
+        project: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
     },
     /// Stage verified release evidence bundle and checks for a tagged release
     Release {
@@ -304,6 +327,9 @@ fn run() -> Result<()> {
         Commands::EdlExport { project, out } => extra_cmds::run_edl_export(&project, &out)?,
         Commands::FcpxmlExport { project, out } => extra_cmds::run_fcpxml_export(&project, &out)?,
         Commands::Probe { media } => extra_cmds::run_probe_media(&media)?,
+        Commands::Benchmark { project, frames } => bench_cmd::run_benchmark(&project, frames)?,
+        Commands::Collect { project, out_dir } => collect_cmd::run_collect_bundle(&project, &out_dir)?,
+        Commands::Migrate { project, out } => collect_cmd::run_migrate_project(&project, &out)?,
         Commands::Release {
             tag,
             out_dir,
