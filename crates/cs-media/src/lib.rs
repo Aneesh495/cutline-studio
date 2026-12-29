@@ -6,6 +6,7 @@ pub mod exif_full;
 pub mod exr_multilayer;
 pub mod image_io;
 pub mod lut_io;
+pub mod mov_prores_header;
 pub mod mp4;
 pub mod mux_av;
 pub mod mxf_op1a_lite;
@@ -28,6 +29,7 @@ pub use exif_full::{parse_tiff_exif_block, ExifSummary};
 pub use exr_multilayer::{f16_bits_to_f32, f32_to_f16_bits, inspect_exr_header, write_exr_half_rgba, ExrInspectionReport};
 pub use image_io::{load_image, save_image, ImageExportFormat, ImageSaveOptions};
 pub use lut_io::parse_3dl_lut;
+pub use mov_prores_header::NclcColorAtom;
 pub use mp4::{
     decode_mp4_h264_frames, encode_h264_mp4, probe_external_ffmpeg, CodecBackendStatus,
     Mp4EncodeOptions,
