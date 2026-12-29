@@ -5,6 +5,7 @@
 pub mod envelope;
 pub mod fx;
 pub mod loudness;
+pub mod multiband_comp;
 pub mod pitch_shifter;
 pub mod resampler;
 pub mod spatial;
@@ -20,6 +21,7 @@ pub use fx::{
 pub use loudness::{
     measure_true_peak_4x, normalize_to_lufs, LoudnessNormalizationReport,
 };
+pub use multiband_comp::{apply_multiband_compressor, measure_stereo_correlation, MultibandCompConfig};
 pub use pitch_shifter::{apply_mastering_eq, shift_pitch_semitones, MasteringEqParams};
 pub use resampler::{resample_sinc_kaiser, wsola_time_stretch};
 pub use spatial::{apply_haas_widener, pan_mono_to_surround_51};
