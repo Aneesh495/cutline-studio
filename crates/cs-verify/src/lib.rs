@@ -1,1 +1,10 @@
-pub fn crate_name() -> &'static str { "cs-verify" }
+//! Independent acceptance gates (G01-G06), portfolio demonstration,
+//! synthetic rights-cleared media generator, and semantic negative controls.
+
+pub mod fixtures;
+pub mod gates;
+pub mod verifier;
+
+pub use fixtures::{bootstrap_demo_project, DemoWorkspace};
+pub use gates::{run_acceptance_campaign, run_demo_workflow, AcceptanceReport, GateResult};
+pub use verifier::{run_negative_controls, verify_bundle, NegativeControlsReport, VerificationReport};
