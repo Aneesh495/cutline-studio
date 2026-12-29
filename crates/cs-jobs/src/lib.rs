@@ -13,6 +13,7 @@ pub mod render_farm_ledger;
 pub mod render_queue;
 pub mod transcode_batch;
 pub mod watch_folder;
+pub mod webhook_notify;
 
 pub use batch::{run_batch_export, BatchExportSummary, PhotoBatchExportItem};
 pub use checkpoint::{ExportJobCheckpoint, JobStatus};
@@ -33,3 +34,6 @@ pub use render_farm_ledger::{
 pub use render_queue::{QueuePriority, QueuedRenderJob, RenderQueueState};
 pub use transcode_batch::{plan_delivery_ladder, BatchTranscodePlan, TranscodeLadderRung};
 pub use watch_folder::{scan_watch_folder, WatchFolderCandidate};
+pub use webhook_notify::{
+    build_signed_export_webhook, verify_webhook_signature, ExportWebhookPayload,
+};
