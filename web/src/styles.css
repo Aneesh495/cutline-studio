@@ -789,3 +789,44 @@ button.active {
   font-size: 11px;
   color: #d6e4ff;
 }
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.swatch-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #101620;
+  border: 1px solid #263245;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.swatch-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.multicam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.multicam-tile {
+  text-align: left;
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid #2b3648;
+  color: #eef3f9;
+  cursor: pointer;
+}
