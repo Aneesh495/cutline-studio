@@ -129,6 +129,14 @@ pub struct GpuComputeContext {
 }
 
 impl GpuComputeContext {
+    /// Compile and validate a WGSL shader module directly on the active GPU device.
+    pub fn compile_wgsl_module(&self, label: &str, wgsl: &str) {
+        let _ = self.device.create_shader_module(wgpu::ShaderModuleDescriptor {
+            label: Some(label),
+            source: wgpu::ShaderSource::Wgsl(Cow::Borrowed(wgsl)),
+        });
+    }
+
     /// Attempts to initialize a `wgpu` compute device; returns `None` when no GPU is present.
     pub fn try_new() -> Option<Self> {
         let instance = wgpu::Instance::default();

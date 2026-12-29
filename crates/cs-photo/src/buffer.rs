@@ -32,6 +32,29 @@ impl PhotoBuffer {
         })
     }
 
+    pub fn new_filled(
+        width: u32,
+        height: u32,
+        rgba: [f32; 4],
+        color_space: ColorSpace,
+        alpha_mode: AlphaMode,
+    ) -> Self {
+        let w = width.max(1);
+        let h = height.max(1);
+        let count = (w as usize) * (h as usize);
+        let mut data = Vec::with_capacity(count * 4);
+        for _ in 0..count {
+            data.extend_from_slice(&rgba);
+        }
+        Self {
+            width: w,
+            height: h,
+            color_space,
+            alpha_mode,
+            data,
+        }
+    }
+
     pub fn from_rgba8(
         width: u32,
         height: u32,
