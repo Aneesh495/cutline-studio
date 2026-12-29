@@ -11,6 +11,7 @@ pub mod demosaic;
 pub mod denoise;
 pub mod dodge_burn_mask;
 pub mod geometry;
+pub mod hdr_merge_align;
 pub mod hdr_tonemap;
 pub mod heal;
 pub mod lens_profile_db;
@@ -42,6 +43,7 @@ pub use dodge_burn_mask::{apply_chromatic_defringe, DefringeParams};
 pub use geometry::{
     compute_homography, invert_3x3, resample_bilinear, resample_lanczos3, warp_crop_perspective,
 };
+pub use hdr_merge_align::{estimate_bracket_translation, shift_buffer_clamped, BracketShiftOffset};
 pub use hdr_tonemap::durand_local_tonemap;
 pub use heal::{apply_heal_strokes, evaluate_local_mask};
 pub use lens_profile_db::{builtin_lens_profiles, find_closest_lens_profile, CinemaLensProfile};
