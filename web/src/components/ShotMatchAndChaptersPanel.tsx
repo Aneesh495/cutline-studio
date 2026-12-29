@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { fetchChapters, fetchDeliveryLadder, fetchPaletteSwatches } from "../api";
+import { hexToRgbNorm, wcagContrastRatio } from "../utils/colorMath";
 
 interface Swatch {
   hex: string;
@@ -67,13 +68,16 @@ export const ShotMatchAndChaptersPanel: React.FC<ShotMatchAndChaptersPanelProps>
       </div>
 
       <div className="swatch-row">
-        {swatches.map((sw) => (
-          <div key={sw.hex} className="swatch-chip" title={`${sw.hex} (${Math.round(sw.weight * 100)}%)`}>
-            <span className="swatch-color" style={{ backgroundColor: sw.hex }} />
-            <span>{sw.hex}</span>
-            <span className="muted-tag">{Math.round(sw.weight * 100)}%</span>
-          </div>
-        ))}
+        {swatches.map((sw) => {
+          const contrast = wcagContrastRatio(hexToRgbNorm(sw.hex), [0.06, 0.08, 0.12]);
+          return (
+            <div key={sw.hex} className="swatch-chip" title={`${sw.hex} (${Math.round(sw.weight * 100)}%)`}>
+              <span className="swatch-color" style={{ backgroundColor: sw.hex }} />
+              <span>{sw.hex}</span>
+              <span className="muted-tag">{Math.round(sw.weight * 100)}% ({contrast.toFixed(1)}:1)</span>
+            </div>
+          );
+        })}
       </div>
 
       <div className="conform-columns">
