@@ -1,0 +1,20 @@
+[package]
+name = "cs-jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+cs-color = { path = "../cs-color" }
+cs-photo = { path = "../cs-photo" }
+cs-timeline = { path = "../cs-timeline" }
+cs-undo = { path = "../cs-undo" }
+cs-render = { path = "../cs-render" }
+cs-media = { path = "../cs-media" }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+uuid.workspace = true

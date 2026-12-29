@@ -1,0 +1,25 @@
+[package]
+name = "cs-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cutline"
+path = "src/main.rs"
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+cs-color = { path = "../cs-color" }
+cs-photo = { path = "../cs-photo" }
+cs-timeline = { path = "../cs-timeline" }
+cs-undo = { path = "../cs-undo" }
+cs-render = { path = "../cs-render" }
+cs-media = { path = "../cs-media" }
+cs-otio = { path = "../cs-otio" }
+cs-jobs = { path = "../cs-jobs" }
+cs-verify = { path = "../cs-verify" }
+cs-server = { path = "../cs-server" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true

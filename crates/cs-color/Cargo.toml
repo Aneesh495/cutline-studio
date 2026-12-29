@@ -1,0 +1,10 @@
+[package]
+name = "cs-color"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+serde.workspace = true
+serde_json.workspace = true

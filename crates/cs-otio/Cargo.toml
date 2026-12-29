@@ -1,0 +1,12 @@
+[package]
+name = "cs-otio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+cs-timeline = { path = "../cs-timeline" }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "cs-undo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cs-core = { path = "../cs-core" }
+cs-timeline = { path = "../cs-timeline" }
+cs-photo = { path = "../cs-photo" }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+uuid.workspace = true
