@@ -6,6 +6,7 @@ pub mod curves;
 pub mod curves_lab;
 pub mod demosaic;
 pub mod denoise;
+pub mod dodge_burn_mask;
 pub mod geometry;
 pub mod hdr_tonemap;
 pub mod heal;
@@ -28,6 +29,7 @@ pub use curves::{ChannelCurves, CurvePoint, SplineCurve};
 pub use curves_lab::{adjust_oklch_pixel, linear_srgb_to_oklab, oklab_to_linear_srgb};
 pub use demosaic::{demosaic_bayer_malvar, BayerPattern, RawSensorFrame};
 pub use denoise::{apply_bilateral_denoise, DenoiseParams};
+pub use dodge_burn_mask::{apply_chromatic_defringe, DefringeParams};
 pub use geometry::{
     compute_homography, invert_3x3, resample_bilinear, resample_lanczos3, warp_crop_perspective,
 };
