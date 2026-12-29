@@ -10,8 +10,14 @@ import {
   postToggleProxy,
   postUndo,
 } from "./api";
+import { AudioMixerPanel } from "./components/AudioMixerPanel";
+import { ColorWheelsPanel } from "./components/ColorWheelsPanel";
+import { DiagnosticsModal } from "./components/DiagnosticsModal";
 import { ExportModal } from "./components/ExportModal";
 import { InspectorPanel } from "./components/InspectorPanel";
+import { KeyframesPanel } from "./components/KeyframesPanel";
+import { MediaBrowserPanel } from "./components/MediaBrowserPanel";
+import { PhotoDevelopPanel } from "./components/PhotoDevelopPanel";
 import { ScopesPanel } from "./components/ScopesPanel";
 import { TimelinePanel } from "./components/TimelinePanel";
 import type { Clip, PhotoEditStack, ProjectResponse, ScopesResponse } from "./types";
@@ -26,7 +32,9 @@ export const App: React.FC = () => {
     null
   );
   const [activeTool, setActiveTool] = useState<"select" | "razor" | "ripple">("select");
+  const [workspaceTab, setWorkspaceTab] = useState<"edit" | "color" | "photo" | "audio">("edit");
   const [exportOpen, setExportOpen] = useState<boolean>(false);
+  const [diagOpen, setDiagOpen] = useState<boolean>(false);
   const [statusMsg, setStatusMsg] = useState<string>("Ready");
   const [cacheBust, setCacheBust] = useState<number>(1);
 
@@ -230,6 +238,20 @@ export const App: React.FC = () => {
         </div>
 
         <div className="top-controls">
+          <div className="tool-group" role="tablist" aria-label="Workspace Tabs">
+            {(["edit", "color", "photo", "audio"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={workspaceTab === tab}
+                className={workspaceTab === tab ? "active" : ""}
+                onClick={() => setWorkspaceTab(tab)}
+              >
+                {tab.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <span className={`quality-pill ${proxyPreview ? "proxy" : "master"}`}>
             {proxyPreview ? "PREVIEW: PROXY" : "PREVIEW: MASTER"}
           </span>
@@ -257,6 +279,9 @@ export const App: React.FC = () => {
             }}
           >
             Save
+          </button>
+          <button type="button" onClick={() => setDiagOpen(true)}>
+            Diagnostics
           </button>
           <button type="button" className="primary-btn" onClick={() => setExportOpen(true)}>
             Export / OTIO
@@ -327,10 +352,36 @@ export const App: React.FC = () => {
             </div>
           </section>
 
-          <ScopesPanel
-            scopes={scopesState?.scopes ?? null}
-            meters={scopesState?.audio_meters ?? null}
-          />
+          {workspaceTab === "edit" && (
+            <>
+              <ScopesPanel
+                scopes={scopesState?.scopes ?? null}
+                meters={scopesState?.audio_meters ?? null}
+              />
+              <KeyframesPanel clip={selectedClip} />
+            </>
+          )}
+          {workspaceTab === "color" && (
+            <>
+              <ColorWheelsPanel />
+              <ScopesPanel
+                scopes={scopesState?.scopes ?? null}
+                meters={scopesState?.audio_meters ?? null}
+              />
+            </>
+          )}
+          {workspaceTab === "photo" && (
+            <>
+              <PhotoDevelopPanel />
+              <MediaBrowserPanel media={mediaList} onRelinked={() => void loadAll()} />
+            </>
+          )}
+          {workspaceTab === "audio" && (
+            <AudioMixerPanel
+              tracks={rootSeq.tracks}
+              meters={scopesState?.audio_meters ?? null}
+            />
+          )}
         </section>
 
         <InspectorPanel
@@ -367,6 +418,7 @@ export const App: React.FC = () => {
         proxyPreview={proxyPreview}
         onClose={() => setExportOpen(false)}
       />
+      <DiagnosticsModal open={diagOpen} onClose={() => setDiagOpen(false)} />
     </div>
   );
 };
