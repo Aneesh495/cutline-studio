@@ -5,7 +5,10 @@ pub mod audio;
 pub mod image_io;
 pub mod mp4;
 pub mod privacy;
+pub mod probe;
 pub mod proxy;
+pub mod raw_stream;
+pub mod waveform_cache;
 
 pub use audio::{
     decode_wav, encode_wav, measure_audio_meters, mix_sequence_audio, AudioBuffer,
@@ -19,7 +22,12 @@ pub use mp4::{
 pub use privacy::{
     inject_synthetic_exif_tags, inspect_privacy_metadata, scrub_file_metadata, PrivacyAuditReport,
 };
+pub use probe::{probe_mp4_container, MediaProbeReport, Mp4AtomSummary};
 pub use proxy::{
-    generate_proxy_asset, import_media_entry, relink_media_asset, verify_masters_online,
-    MediaSourceProvider,
+    generate_proxy_asset, import_media_entry, relink_media_asset, sha256_file,
+    verify_masters_online, MediaSourceProvider,
+};
+pub use raw_stream::{read_y4m_stream, save_exr_hdr, write_y4m_stream};
+pub use waveform_cache::{
+    build_waveform_mipmap, estimate_audio_sync_offset, PeakBucket, WaveformMipmap,
 };
