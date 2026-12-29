@@ -2,6 +2,7 @@
 //! multi-track audio mixer and LUFS metering, and ISO-BMFF MP4 + OpenH264 codecs.
 
 pub mod audio;
+pub mod audio_resample_wav;
 pub mod exif_full;
 pub mod exr_multilayer;
 pub mod image_io;
@@ -28,6 +29,7 @@ pub use audio::{
     decode_wav, encode_wav, measure_audio_meters, mix_sequence_audio, AudioBuffer,
     AudioMeterReport,
 };
+pub use audio_resample_wav::{read_wav_f32, write_wav_f32};
 pub use exif_full::{parse_tiff_exif_block, ExifSummary};
 pub use exr_multilayer::{f16_bits_to_f32, f32_to_f16_bits, inspect_exr_header, write_exr_half_rgba, ExrInspectionReport};
 pub use image_io::{load_image, save_image, ImageExportFormat, ImageSaveOptions};
