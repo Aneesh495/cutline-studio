@@ -18,6 +18,7 @@ pub mod profiler;
 pub mod scope_parade;
 pub mod scopes;
 pub mod scopes_pro;
+pub mod scopes_vector_parade;
 pub mod split_compare;
 pub mod transitions;
 pub mod vector_shapes_ext;
@@ -53,6 +54,7 @@ pub use scopes::{compute_scopes, ScopesReport};
 pub use scopes_pro::{
     analyze_cie_gamut, render_false_color_ire, render_focus_peaking, GamutReport,
 };
+pub use scopes_vector_parade::{inspect_broadcast_safety, BroadcastSafetyReport};
 pub use split_compare::{render_comparison_view, CompareViewMode};
 pub use transitions::evaluate_transition_frame;
 pub use vector_shapes_ext::{overlay_safe_area_guides, overlay_timecode_hud, OverlayGuideStyle};
