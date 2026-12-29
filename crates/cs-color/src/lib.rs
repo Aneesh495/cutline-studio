@@ -4,6 +4,7 @@
 
 pub mod aces;
 pub mod color_checker;
+pub mod color_grading_luts;
 pub mod grading;
 pub mod hald_clut;
 pub mod icc;
@@ -12,11 +13,13 @@ pub mod matrices;
 pub mod metrics;
 pub mod ocio;
 pub mod ocio_parser;
+pub mod spectral;
 pub mod tonemap;
 pub mod transfer;
 
 pub use aces::{aces_rrt_odt_srgb, linear_to_log, log_to_linear, CameraLogProfile};
 pub use color_checker::{solve_color_correction_matrix, ReferencePatch, CLASSIC_24_PATCHES};
+pub use color_grading_luts::{generate_builtin_lut, BuiltinLutPreset};
 pub use grading::{hsl_to_rgb, rgb_to_hsl, AscCdl, HslSixVectors, ThreeWayWheels};
 pub use hald_clut::{bake_grade_to_cube_lut, generate_hald_clut_identity};
 pub use icc::IccMatrixProfile;
@@ -30,5 +33,6 @@ pub use metrics::{
 };
 pub use ocio::{ColorPipeline, OcioConfig, OcioViewTransform};
 pub use ocio_parser::{export_ocio_yaml, parse_ocio_yaml, OcioDocument};
+pub use spectral::{blackbody_to_srgb, cie_1931_cmf, integrate_blackbody_xyz, planckian_spd};
 pub use tonemap::{tone_map_rgb, ToneMapper};
 pub use transfer::{eotf_channel, eotf_rgb, oetf_channel, oetf_rgb};
