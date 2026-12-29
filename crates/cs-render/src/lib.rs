@@ -5,6 +5,7 @@ pub mod audio_dsp;
 pub mod cache;
 pub mod cache_policy;
 pub mod cpu;
+pub mod deinterlace;
 pub mod font;
 pub mod gpu;
 pub mod graph;
@@ -29,6 +30,7 @@ pub use audio_dsp::{apply_compressor, measure_bs1770_lufs, BiquadFilter};
 pub use cache::{CacheLevel, CacheStats, TileCache, TileCoord, TileKey};
 pub use cache_policy::{compute_prefetch_schedule, PrefetchSchedule};
 pub use cpu::{composite_frame_cpu, FrameSourceProvider, RenderOutput};
+pub use deinterlace::{deinterlace_frame, DeinterlaceMode, FieldDominance};
 pub use font::{draw_subtitle_text, resolve_font, FontResolution};
 pub use gpu::{composite_frame_gpu_or_fallback, GpuComputeContext, RenderBackendUsed};
 pub use graph::{
