@@ -4,6 +4,7 @@
 pub mod analytics;
 pub mod audio_ducking_plan;
 pub mod auto_captions;
+pub mod batch_operations;
 pub mod captions_burn;
 pub mod conform;
 pub mod edl_reconform;
@@ -34,6 +35,10 @@ pub mod templates;
 pub use analytics::{analyze_sequence, summarize_project_footprint, SequenceAnalytics};
 pub use audio_ducking_plan::{plan_timeline_music_ducking, DuckingWindow};
 pub use auto_captions::{align_lines_to_speech_cues, detect_speech_segments_ms, VadConfig};
+pub use batch_operations::{
+    batch_apply_preset_to_video_track, prune_disabled_clips, shift_markers_in_range,
+    BatchSequenceOpSummary,
+};
 pub use captions_burn::{export_ass_subtitles, parse_ass_subtitles, wrap_caption_lines};
 pub use conform::{export_cmx3600_edl, parse_cmx3600_edl, EdlEvent};
 pub use edl_reconform::{reconform_sequence, ReconformAction, ReconformDelta, ReconformReport};
