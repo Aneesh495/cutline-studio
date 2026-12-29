@@ -6,6 +6,7 @@
 //! configuration envelopes, resource budgets, and typed diagnostics.
 
 pub mod error;
+pub mod preset_validator;
 pub mod rational;
 pub mod rational_math;
 pub mod rational_matrix;
@@ -14,6 +15,7 @@ pub mod types;
 pub mod vfr;
 
 pub use error::{CutlineError, Diagnostic, DiagnosticCode, Result, Severity};
+pub use preset_validator::{validate_delivery_profile, ProfileSanityReport};
 pub use rational::{Rational64, RoundingMode, SampleRate, SampleTime, TimeRange, TimelineTick};
 pub use rational_math::{
     compute_audio_cadence_pattern, partition_duration_chunks, snap_to_frame_grid,
