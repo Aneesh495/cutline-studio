@@ -13,11 +13,15 @@ pub mod morphology;
 pub mod optics;
 pub mod panorama;
 pub mod params;
+pub mod perspective_auto;
 pub mod pipeline;
+pub mod presets_builtin;
 pub mod raw_develop;
+pub mod red_eye;
 pub mod retouch;
 pub mod spot_heal_patch;
 pub mod stitch_hdr;
+pub mod tone_eq;
 
 pub use buffer::PhotoBuffer;
 pub use curves::{ChannelCurves, CurvePoint, SplineCurve};
@@ -36,13 +40,17 @@ pub use params::{
     CropRect, HealStroke, LocalAdjustment, LocalMaskShape, PerspectiveQuad, PhotoEditStack,
     PhotoPreset,
 };
+pub use perspective_auto::{estimate_auto_upright, AutoGeometryEstimate};
 pub use pipeline::{apply_photo_stack, apply_photo_stack_tile, compute_affected_tiles};
+pub use presets_builtin::builtin_photo_presets;
 pub use raw_develop::{
     apply_dehaze, apply_split_toning, recover_clipped_highlights, SplitToneParams,
 };
+pub use red_eye::{apply_red_eye_correction, RedEyeTarget};
 pub use retouch::{
     apply_dodge_and_burn, decompose_frequency_separation, recombine_frequency_separation,
     DodgeBurnStroke,
 };
 pub use spot_heal_patch::find_best_heal_source_offset;
 pub use stitch_hdr::merge_exposure_brackets;
+pub use tone_eq::{apply_zone_tone_equalizer, ZoneToneEqualizer};
