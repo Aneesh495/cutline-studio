@@ -19,7 +19,7 @@ use cs_photo::{
 use cs_render::{
     compute_prefetch_schedule, overlay_highlight_zebras, overlay_safe_area_guides,
     overlay_timecode_hud, validate_color_wgsl_sources, validate_extended_wgsl_sources,
-    OverlayGuideStyle, ZebraConfig,
+    validate_fx_wgsl_sources, OverlayGuideStyle, ZebraConfig,
 };
 use cs_timeline::{extract_sequence_chapters, reconform_sequence, Sequence};
 use cs_undo::BranchingHistoryTree;
@@ -27,6 +27,7 @@ use cs_undo::BranchingHistoryTree;
 pub fn verify_extended_studio_engines(tmp_dir: &std::path::Path) -> Result<()> {
     assert_eq!(validate_extended_wgsl_sources(None)?.len(), 4);
     assert_eq!(validate_color_wgsl_sources(None)?.len(), 4);
+    assert_eq!(validate_fx_wgsl_sources(None)?.len(), 3);
 
     // Printer lights, gamut compress, LUT inverse, palette
     let lit = PrinterLights { red_points: 4.0, green_points: 0.0, blue_points: -2.0, master_points: 0.0 }
