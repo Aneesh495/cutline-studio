@@ -10,6 +10,7 @@ import {
   postToggleProxy,
   postUndo,
 } from "./api";
+import { AudioMasterPanel } from "./components/AudioMasterPanel";
 import { AudioMixerPanel } from "./components/AudioMixerPanel";
 import { BatchQueuePanel } from "./components/BatchQueuePanel";
 import { ColorWheelsPanel } from "./components/ColorWheelsPanel";
@@ -18,13 +19,18 @@ import { DiagnosticsModal } from "./components/DiagnosticsModal";
 import { EffectsRackPanel } from "./components/EffectsRackPanel";
 import { ExportModal } from "./components/ExportModal";
 import { InspectorPanel } from "./components/InspectorPanel";
+import { KeyframeCurveEditorPanel } from "./components/KeyframeCurveEditorPanel";
 import { KeyframesPanel } from "./components/KeyframesPanel";
+import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
 import { MediaBrowserPanel } from "./components/MediaBrowserPanel";
 import { NodeGraphEditorPanel } from "./components/NodeGraphEditorPanel";
 import { PhotoDevelopPanel } from "./components/PhotoDevelopPanel";
+import { ProxyAndRelinkPanel } from "./components/ProxyAndRelinkPanel";
 import { ScopesPanel } from "./components/ScopesPanel";
 import { ScopesProPanel } from "./components/ScopesProPanel";
+import { SubtitlesAndCaptionsPanel } from "./components/SubtitlesAndCaptionsPanel";
 import { TimelinePanel } from "./components/TimelinePanel";
+import { useStudioHotkeys } from "./hooks/useStudioHotkeys";
 import type { Clip, PhotoEditStack, ProjectResponse, ScopesResponse } from "./types";
 
 export const App: React.FC = () => {
@@ -42,6 +48,7 @@ export const App: React.FC = () => {
   >("edit");
   const [exportOpen, setExportOpen] = useState<boolean>(false);
   const [diagOpen, setDiagOpen] = useState<boolean>(false);
+  const [hotkeysOpen, setHotkeysOpen] = useState<boolean>(false);
   const [statusMsg, setStatusMsg] = useState<string>("Ready");
   const [cacheBust, setCacheBust] = useState<number>(1);
 
@@ -176,57 +183,27 @@ export const App: React.FC = () => {
     }
   };
 
-  // Accessible NLE Keyboard Shortcuts
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === "INPUT") return;
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
-        e.preventDefault();
-        if (e.shiftKey) void handleRedo();
-        else void handleUndo();
-        return;
+  useStudioHotkeys({
+    onTogglePlay: () => setPlaying((p) => !p),
+    onStepFrame: (delta) => {
+      setPlaying(false);
+      setCurrentFrame((f) => Math.max(0, f + delta));
+    },
+    onShuttle: (rate) => {
+      if (rate === 0) {
+        setPlaying(false);
+        setShuttleRate(1);
+      } else {
+        setShuttleRate(rate);
+        setPlaying(true);
       }
-      switch (e.key.toLowerCase()) {
-        case " ":
-          e.preventDefault();
-          setPlaying((p) => !p);
-          break;
-        case "j":
-          setShuttleRate(-2);
-          setPlaying(true);
-          break;
-        case "k":
-          setPlaying(false);
-          setShuttleRate(1);
-          break;
-        case "l":
-          setShuttleRate(2);
-          setPlaying(true);
-          break;
-        case "arrowleft":
-          setPlaying(false);
-          setCurrentFrame((f) => Math.max(0, f - 1));
-          break;
-        case "arrowright":
-          setPlaying(false);
-          setCurrentFrame((f) => f + 1);
-          break;
-        case "v":
-          setActiveTool("select");
-          break;
-        case "b":
-          setActiveTool("razor");
-          break;
-        case "r":
-          setActiveTool("ripple");
-          break;
-        case "m":
-          void handleAddMarker();
-          break;
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    },
+    onSelectTool: setActiveTool,
+    onRazor: () => void handleRazorAtPlayhead(),
+    onAddMarker: () => void handleAddMarker(),
+    onUndo: () => void handleUndo(),
+    onRedo: () => void handleRedo(),
+    onToggleHelp: () => setHotkeysOpen((o) => !o),
   });
 
   if (!projState || !rootSeq) {
@@ -289,6 +266,9 @@ export const App: React.FC = () => {
           </button>
           <button type="button" onClick={() => setDiagOpen(true)}>
             Diagnostics
+          </button>
+          <button type="button" onClick={() => setHotkeysOpen(true)}>
+            Shortcuts (?)
           </button>
           <button type="button" className="primary-btn" onClick={() => setExportOpen(true)}>
             Export / OTIO
@@ -366,6 +346,16 @@ export const App: React.FC = () => {
                 meters={scopesState?.audio_meters ?? null}
               />
               <KeyframesPanel clip={selectedClip} />
+              <KeyframeCurveEditorPanel clip={selectedClip} />
+              <SubtitlesAndCaptionsPanel
+                tracks={rootSeq.tracks}
+                currentFrame={currentFrame}
+                fps={fps}
+                onJumpFrame={(f) => {
+                  setPlaying(false);
+                  setCurrentFrame(f);
+                }}
+              />
             </>
           )}
           {workspaceTab === "color" && (
@@ -389,10 +379,13 @@ export const App: React.FC = () => {
             </>
           )}
           {workspaceTab === "audio" && (
-            <AudioMixerPanel
-              tracks={rootSeq.tracks}
-              meters={scopesState?.audio_meters ?? null}
-            />
+            <>
+              <AudioMixerPanel
+                tracks={rootSeq.tracks}
+                meters={scopesState?.audio_meters ?? null}
+              />
+              <AudioMasterPanel meters={scopesState?.audio_meters ?? null} />
+            </>
           )}
           {workspaceTab === "conform" && (
             <>
@@ -403,6 +396,7 @@ export const App: React.FC = () => {
                   setStatusMsg(msg);
                 }}
               />
+              <ProxyAndRelinkPanel media={mediaList} />
               <BatchQueuePanel />
             </>
           )}
@@ -443,6 +437,7 @@ export const App: React.FC = () => {
         onClose={() => setExportOpen(false)}
       />
       <DiagnosticsModal open={diagOpen} onClose={() => setDiagOpen(false)} />
+      <KeyboardShortcutsModal open={hotkeysOpen} onClose={() => setHotkeysOpen(false)} />
     </div>
   );
 };
