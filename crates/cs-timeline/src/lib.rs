@@ -8,10 +8,14 @@ pub mod effects;
 pub mod keyframes;
 pub mod masks;
 pub mod model;
+pub mod motion_path;
 pub mod multicam;
+pub mod nested_flatten;
 pub mod ops;
 pub mod oracle;
+pub mod project_migrate;
 pub mod relink_match;
+pub mod ripple_solver;
 pub mod scripting;
 pub mod search;
 pub mod snap;
@@ -29,13 +33,17 @@ pub use model::{
     Clip, ClipKind, GeneratorKind, Marker, MediaEntry, MediaRole, Project, Sequence, Track,
     TrackKind, Transition, TransitionKind,
 };
+pub use motion_path::{BezierControlPoint, MotionPose, SpatialMotionPath};
 pub use multicam::{AngleCut, MulticamAngle, MulticamBank};
+pub use nested_flatten::{flatten_root_sequence, FlattenedSpan};
 pub use ops::{
     apply_jl_cut, create_nested_sequence, extract_clip, insert_clip, lift_clip, overwrite_clip,
     razor_split, ripple_trim_in, ripple_trim_out, roll_trim, slide_clip, slip_clip,
 };
 pub use oracle::{OracleClipEval, OracleFrameEval, OracleTimelineEvaluator};
+pub use project_migrate::{migrate_project_json, MigrationReport};
 pub use relink_match::{match_relink_candidates, RelinkCandidate};
+pub use ripple_solver::{close_all_track_gaps, ripple_shift_sequence, RippleShiftResult};
 pub use scripting::{execute_edit_macro, parse_edit_macro, MacroCommand};
 pub use search::{find_track_gaps, find_unused_media, search_sequence_clips, ClipMatch, TimelineGap};
 pub use snap::{collect_snap_targets, propagate_sync_lock_ripple, snap_time, SnapTarget, TrackPatchMap};
