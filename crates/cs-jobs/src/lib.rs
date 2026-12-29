@@ -9,6 +9,7 @@ pub mod disk_monitor;
 pub mod exporter;
 pub mod presets;
 pub mod qc;
+pub mod render_farm_ledger;
 pub mod render_queue;
 pub mod transcode_batch;
 pub mod watch_folder;
@@ -26,6 +27,9 @@ pub use exporter::{
 };
 pub use presets::{ExportPreset, ExportPresetKind};
 pub use qc::{run_delivery_qc, DeliveryQcReport};
+pub use render_farm_ledger::{
+    compute_shard_completion_ratio, partition_export_frame_shards, ExportFrameShard,
+};
 pub use render_queue::{QueuePriority, QueuedRenderJob, RenderQueueState};
 pub use transcode_batch::{plan_delivery_ladder, BatchTranscodePlan, TranscodeLadderRung};
 pub use watch_folder::{scan_watch_folder, WatchFolderCandidate};
