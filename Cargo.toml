@@ -4,6 +4,8 @@ members = [
   "crates/cs-core",
   "crates/cs-color",
   "crates/cs-photo",
+  "crates/cs-effects",
+  "crates/cs-audio",
   "crates/cs-timeline",
   "crates/cs-undo",
   "crates/cs-render",
