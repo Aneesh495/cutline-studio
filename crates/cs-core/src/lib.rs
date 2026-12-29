@@ -7,12 +7,14 @@
 
 pub mod error;
 pub mod rational;
+pub mod rational_matrix;
 pub mod timecode;
 pub mod types;
 pub mod vfr;
 
 pub use error::{CutlineError, Diagnostic, DiagnosticCode, Result, Severity};
 pub use rational::{Rational64, RoundingMode, SampleRate, SampleTime, TimeRange, TimelineTick};
+pub use rational_matrix::{rational_lerp, RationalMat3};
 pub use timecode::{Timebase, Timecode};
 pub use types::{
     AlphaMode, AudioChannelLayout, ClipId, ColorSpace, ConfigVersion, Dimensions, MarkerId,
