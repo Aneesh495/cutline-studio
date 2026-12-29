@@ -1,6 +1,7 @@
 //! Independent acceptance gates (G01-G06), portfolio demonstration,
 //! synthetic rights-cleared media generator, and semantic negative controls.
 
+pub mod audit_deep;
 pub mod fixtures;
 pub mod gates;
 pub mod stress;

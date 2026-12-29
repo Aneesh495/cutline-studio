@@ -116,6 +116,8 @@ mod tests {
         let spans = cs_timeline::flatten_root_sequence(&proj).unwrap();
         assert!(!spans.is_empty());
 
+        crate::audit_deep::verify_extended_studio_engines(&dir).unwrap();
+
         let _ = fs::remove_dir_all(&dir);
     }
 }
