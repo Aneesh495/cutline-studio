@@ -5,6 +5,7 @@ pub mod blur;
 pub mod displacement;
 pub mod glitch_crt;
 pub mod glow_bloom;
+pub mod halation_pass;
 pub mod keying;
 pub mod lens_flare;
 pub mod light_leaks;
@@ -23,6 +24,7 @@ pub use blur::{
 pub use displacement::{apply_turbulence_displacement, DisplacementParams};
 pub use glitch_crt::{apply_glitch_crt, GlitchCrtParams};
 pub use glow_bloom::{apply_optical_bloom, BloomParams};
+pub use halation_pass::{apply_emulsion_halation, HalationEmulsionParams};
 pub use keying::{apply_chroma_key, apply_luma_key, ChromaKeyParams, LumaKeyParams};
 pub use lens_flare::{apply_lens_flare, LensFlareParams};
 pub use light_leaks::{apply_film_light_leak, apply_whip_pan_blur, LightLeakParams};
