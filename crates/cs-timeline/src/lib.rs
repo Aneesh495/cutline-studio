@@ -1,6 +1,7 @@
 //! Multi-track NLE timeline model, nested sequences, J/L cuts, ripple/roll edits,
 //! speed curves, masks, subtitles, keyframes, markers, and the slow rational oracle.
 
+pub mod captions_burn;
 pub mod conform;
 pub mod effects;
 pub mod keyframes;
@@ -9,11 +10,13 @@ pub mod model;
 pub mod multicam;
 pub mod ops;
 pub mod oracle;
+pub mod scripting;
 pub mod snap;
 pub mod speed;
 pub mod subtitles;
 pub mod templates;
 
+pub use captions_burn::{export_ass_subtitles, parse_ass_subtitles, wrap_caption_lines};
 pub use conform::{export_cmx3600_edl, parse_cmx3600_edl, EdlEvent};
 pub use effects::{AudioEffectKind, EffectInstance, VideoEffectKind};
 pub use keyframes::{ClipTransform, Easing, Keyframe, KeyframeTrack};
@@ -28,6 +31,7 @@ pub use ops::{
     razor_split, ripple_trim_in, ripple_trim_out, roll_trim, slide_clip, slip_clip,
 };
 pub use oracle::{OracleClipEval, OracleFrameEval, OracleTimelineEvaluator};
+pub use scripting::{execute_edit_macro, parse_edit_macro, MacroCommand};
 pub use snap::{collect_snap_targets, propagate_sync_lock_ripple, snap_time, SnapTarget, TrackPatchMap};
 pub use speed::{SpeedCurve, SpeedKeyframe, SpeedRampMode};
 pub use subtitles::{parse_srt, parse_vtt, serialize_srt, serialize_vtt, SubtitleCue};
