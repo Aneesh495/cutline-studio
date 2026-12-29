@@ -2,9 +2,12 @@
 //! film grain & halation bloom, chroma/luma keying with spill suppression, and 2D stabilization.
 
 pub mod blur;
+pub mod glitch_crt;
+pub mod glow_bloom;
 pub mod keying;
 pub mod lens_flare;
 pub mod lut_nodes;
+pub mod mirror_tile;
 pub mod noise_procedural;
 pub mod particles;
 pub mod stabilize;
@@ -15,9 +18,12 @@ pub use blur::{
     apply_bokeh_blur, apply_directional_motion_blur, apply_gaussian_blur, apply_radial_zoom_blur,
     BokehParams,
 };
+pub use glitch_crt::{apply_glitch_crt, GlitchCrtParams};
+pub use glow_bloom::{apply_optical_bloom, BloomParams};
 pub use keying::{apply_chroma_key, apply_luma_key, ChromaKeyParams, LumaKeyParams};
 pub use lens_flare::{apply_lens_flare, LensFlareParams};
 pub use lut_nodes::{GradeNode, GradeNodeGraph, GradeNodeOp};
+pub use mirror_tile::{apply_kaleidoscope_mirror, KaleidoscopeParams};
 pub use noise_procedural::{fbm_2d, render_fbm_cloud_layer, value_noise_2d, worley_cellular_2d};
 pub use particles::{render_particles_overlay, ParticleConfig, ParticlePreset};
 pub use stabilize::{
