@@ -8,6 +8,7 @@ pub mod loudness;
 pub mod resampler;
 pub mod spatial;
 pub mod spectral_eq;
+pub mod stem_router;
 pub mod synth_bed;
 
 pub use envelope::{apply_clip_fades, AudioEnvelope, EnvelopePoint, FadeCurve};
@@ -21,4 +22,5 @@ pub use loudness::{
 pub use resampler::{resample_sinc_kaiser, wsola_time_stretch};
 pub use spatial::{apply_haas_widener, pan_mono_to_surround_51};
 pub use spectral_eq::{dominant_frequency_hz, fft_radix2, Complex64};
+pub use stem_router::{mix_dialogue_ducked_music, SidechainDuckConfig, StemRole};
 pub use synth_bed::{encode_smpte_ltc_frame, generate_pink_noise};
