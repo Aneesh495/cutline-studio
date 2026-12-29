@@ -13,6 +13,7 @@ import {
 import { AudioMasterPanel } from "./components/AudioMasterPanel";
 import { AudioMixerPanel } from "./components/AudioMixerPanel";
 import { BatchQueuePanel } from "./components/BatchQueuePanel";
+import { BroadcastQcAndExportChecklist } from "./components/BroadcastQcAndExportChecklist";
 import { CameraRawDevelopPanel } from "./components/CameraRawDevelopPanel";
 import { ColorWheelsPanel } from "./components/ColorWheelsPanel";
 import { ConformAndMacroPanel } from "./components/ConformAndMacroPanel";
@@ -413,6 +414,12 @@ export const App: React.FC = () => {
               />
               <ProxyAndRelinkPanel media={mediaList} />
               <ConformDiffAndExportModal />
+              <BroadcastQcAndExportChecklist
+                project={projState.project}
+                scopes={scopesState?.scopes ?? null}
+                meters={scopesState?.audio_meters ?? null}
+                media={mediaList}
+              />
               <BatchQueuePanel />
             </>
           )}
