@@ -2,6 +2,7 @@
 //! local adjustment masks, masked healing retouch, and batch presets.
 
 pub mod buffer;
+pub mod clarity_detail;
 pub mod curves;
 pub mod curves_lab;
 pub mod demosaic;
@@ -23,8 +24,10 @@ pub mod retouch;
 pub mod spot_heal_patch;
 pub mod stitch_hdr;
 pub mod tone_eq;
+pub mod vignette_grain;
 
 pub use buffer::PhotoBuffer;
+pub use clarity_detail::{apply_clarity_and_halation, ClarityAndOrtonParams};
 pub use curves::{ChannelCurves, CurvePoint, SplineCurve};
 pub use curves_lab::{adjust_oklch_pixel, linear_srgb_to_oklab, oklab_to_linear_srgb};
 pub use demosaic::{demosaic_bayer_malvar, BayerPattern, RawSensorFrame};
@@ -56,3 +59,4 @@ pub use retouch::{
 pub use spot_heal_patch::find_best_heal_source_offset;
 pub use stitch_hdr::merge_exposure_brackets;
 pub use tone_eq::{apply_zone_tone_equalizer, ZoneToneEqualizer};
+pub use vignette_grain::{apply_vignette_and_grain, VignetteGrainParams};
