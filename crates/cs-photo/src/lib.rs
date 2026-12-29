@@ -9,8 +9,10 @@ pub mod geometry;
 pub mod heal;
 pub mod morphology;
 pub mod optics;
+pub mod panorama;
 pub mod params;
 pub mod pipeline;
+pub mod retouch;
 pub mod stitch_hdr;
 
 pub use buffer::PhotoBuffer;
@@ -23,9 +25,14 @@ pub use geometry::{
 pub use heal::{apply_heal_strokes, evaluate_local_mask};
 pub use morphology::{apply_clahe_luma, guided_refine_mask};
 pub use optics::{apply_lens_correction, LensCorrectionParams};
+pub use panorama::stitch_horizontal_panorama;
 pub use params::{
     CropRect, HealStroke, LocalAdjustment, LocalMaskShape, PerspectiveQuad, PhotoEditStack,
     PhotoPreset,
 };
 pub use pipeline::{apply_photo_stack, apply_photo_stack_tile, compute_affected_tiles};
+pub use retouch::{
+    apply_dodge_and_burn, decompose_frequency_separation, recombine_frequency_separation,
+    DodgeBurnStroke,
+};
 pub use stitch_hdr::merge_exposure_brackets;
