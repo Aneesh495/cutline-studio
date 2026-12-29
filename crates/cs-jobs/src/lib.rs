@@ -5,6 +5,7 @@ pub mod batch;
 pub mod checkpoint;
 pub mod exporter;
 pub mod presets;
+pub mod qc;
 
 pub use batch::{run_batch_export, BatchExportSummary, PhotoBatchExportItem};
 pub use checkpoint::{ExportJobCheckpoint, JobStatus};
@@ -13,3 +14,4 @@ pub use exporter::{
     ExportJobResult,
 };
 pub use presets::{ExportPreset, ExportPresetKind};
+pub use qc::{run_delivery_qc, DeliveryQcReport};
