@@ -3,6 +3,7 @@
 mod bench_cmd;
 mod collect_cmd;
 mod extra_cmds;
+mod inspect_cmd;
 
 use clap::{Parser, Subcommand};
 use cs_core::Result;
@@ -149,6 +150,21 @@ enum Commands {
         project: PathBuf,
         #[arg(long)]
         out: PathBuf,
+    },
+    /// Inspect media digests, BWF timecode tags, and EXR headers across a project
+    InspectAssets {
+        #[arg(long)]
+        project: PathBuf,
+    },
+    /// Export timestamped sequence chapters cleanly for streaming platforms
+    Chapters {
+        #[arg(long)]
+        project: PathBuf,
+    },
+    /// Audit export staging directory for interrupted resumable checkpoints
+    AuditStaging {
+        #[arg(long)]
+        staging_dir: PathBuf,
     },
     /// Stage verified release evidence bundle and checks for a tagged release
     Release {
@@ -330,6 +346,9 @@ fn run() -> Result<()> {
         Commands::Benchmark { project, frames } => bench_cmd::run_benchmark(&project, frames)?,
         Commands::Collect { project, out_dir } => collect_cmd::run_collect_bundle(&project, &out_dir)?,
         Commands::Migrate { project, out } => collect_cmd::run_migrate_project(&project, &out)?,
+        Commands::InspectAssets { project } => inspect_cmd::run_inspect_assets(&project)?,
+        Commands::Chapters { project } => inspect_cmd::run_chapters_export(&project)?,
+        Commands::AuditStaging { staging_dir } => inspect_cmd::run_audit_staging(&staging_dir)?,
         Commands::Release {
             tag,
             out_dir,
