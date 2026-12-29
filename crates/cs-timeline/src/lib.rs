@@ -22,6 +22,7 @@ pub mod relink_match;
 pub mod ripple_solver;
 pub mod scripting;
 pub mod search;
+pub mod sequence_compare;
 pub mod shot_detect;
 pub mod snap;
 pub mod speed;
@@ -55,6 +56,9 @@ pub use relink_match::{match_relink_candidates, RelinkCandidate};
 pub use ripple_solver::{close_all_track_gaps, ripple_shift_sequence, RippleShiftResult};
 pub use scripting::{execute_edit_macro, parse_edit_macro, MacroCommand};
 pub use search::{find_track_gaps, find_unused_media, search_sequence_clips, ClipMatch, TimelineGap};
+pub use sequence_compare::{
+    build_editorial_change_list, format_change_list_csv, ChangeEventKind, EditorialChangeEntry,
+};
 pub use shot_detect::{
     extract_sequence_chapters, format_webvtt_chapters, format_youtube_chapters, SequenceChapter,
 };
