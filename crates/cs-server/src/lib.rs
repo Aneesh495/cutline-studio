@@ -1,5 +1,6 @@
 //! HTTP + JSON + PNG studio server wiring the web shell directly to the Rust domain core.
 
+pub mod audit_routes;
 pub mod batch_routes;
 pub mod routes_ext;
 pub mod session_routes;
@@ -481,6 +482,17 @@ fn handle_request(
             let st = state.lock().unwrap();
             let data = session_routes::build_otio_validation_json(&st.project)?;
             respond_json(req, &serde_json::json!({ "ok": true, "data": data }))
+        }
+        (Method::Get, "/api/lens/profiles") => {
+            respond_json(req, &serde_json::json!({ "ok": true, "data": audit_routes::build_lens_profiles_json() }))
+        }
+        (Method::Get, "/api/audio/cadence") => {
+            let st = state.lock().unwrap();
+            respond_json(req, &serde_json::json!({ "ok": true, "data": audit_routes::build_audio_cadence_json(&st.project)? }))
+        }
+        (Method::Get, "/api/audit/changelist") => {
+            let st = state.lock().unwrap();
+            respond_json(req, &serde_json::json!({ "ok": true, "data": audit_routes::build_self_changelist_json(&st.project)? }))
         }
         (Method::Get, "/api/palette/extract") => {
             let frame_idx = parse_query_u64(query, "frame").unwrap_or(0);
