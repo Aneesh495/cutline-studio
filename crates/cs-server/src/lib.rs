@@ -1,5 +1,7 @@
 //! HTTP + JSON + PNG studio server wiring the web shell directly to the Rust domain core.
 
+pub mod routes_ext;
+
 use cs_core::{ColorSpace, CutlineError, MediaId, Result};
 use cs_jobs::{run_or_resume_video_export, ExportJobRequest, ExportPresetKind};
 use cs_media::{
@@ -427,6 +429,16 @@ fn handle_request(
                     "report": report,
                 }),
             )
+        }
+        (Method::Get, "/api/exchange/bundle") => {
+            let st = state.lock().unwrap();
+            let bundle = routes_ext::build_exchange_bundle_json(&st.project)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "bundle": bundle }))
+        }
+        (Method::Get, "/api/media/diagnostics") => {
+            let st = state.lock().unwrap();
+            let diag = routes_ext::build_media_diagnostics_json(&st.project, &st.audio_sources)?;
+            respond_json(req, &serde_json::json!({ "ok": true, "diagnostics": diag }))
         }
         (Method::Post, "/api/export") => {
             let body: ExportBody = serde_json::from_slice(&read_body(req)?)?;
