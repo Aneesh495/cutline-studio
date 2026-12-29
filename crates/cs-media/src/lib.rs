@@ -19,6 +19,7 @@ pub mod privacy;
 pub mod probe;
 pub mod proxy;
 pub mod proxy_manager;
+pub mod proxy_sidecar;
 pub mod raw_stream;
 pub mod subtitle_burn_font;
 pub mod thumbnail;
@@ -57,6 +58,7 @@ pub use proxy::{
     verify_masters_online, MediaSourceProvider,
 };
 pub use proxy_manager::{ProxyCacheEntry, ProxyCacheManifest, ProxyScaleTier};
+pub use proxy_sidecar::{load_proxy_sidecar, ProxySidecarDescriptor};
 pub use raw_stream::{read_y4m_stream, save_exr_hdr, write_y4m_stream};
 pub use subtitle_burn_font::{
     layout_subtitle_lines, render_burned_subtitle_card, SubtitleBurnStyle,
