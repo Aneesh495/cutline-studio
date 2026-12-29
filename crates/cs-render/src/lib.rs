@@ -21,6 +21,7 @@ pub mod split_compare;
 pub mod transitions;
 pub mod vector_shapes_ext;
 pub mod vector_title;
+pub mod wgsl_color_kernels;
 pub mod wgsl_kernels_ext;
 pub mod wgsl_shaders;
 
@@ -55,6 +56,7 @@ pub use vector_title::{
     draw_lower_third_card, draw_rounded_rect, eval_cubic_bezier_2d, fill_linear_gradient,
     LinearGradientSpec, RoundedRectSpec,
 };
+pub use wgsl_color_kernels::validate_color_wgsl_sources;
 pub use wgsl_kernels_ext::{
     validate_extended_wgsl_sources, GpuBlendUniforms, GpuChromaKeyUniforms, GpuHistogramParams,
 };
