@@ -22,6 +22,7 @@ pub mod split_compare;
 pub mod transitions;
 pub mod vector_shapes_ext;
 pub mod vector_title;
+pub mod vector_title_ext;
 pub mod wgsl_color_kernels;
 pub mod wgsl_effects_kernels;
 pub mod wgsl_kernels_ext;
@@ -58,6 +59,9 @@ pub use vector_shapes_ext::{overlay_safe_area_guides, overlay_timecode_hud, Over
 pub use vector_title::{
     draw_lower_third_card, draw_rounded_rect, eval_cubic_bezier_2d, fill_linear_gradient,
     LinearGradientSpec, RoundedRectSpec,
+};
+pub use vector_title_ext::{
+    render_animated_lower_third, render_progress_bar_overlay, AnimatedLowerThirdSpec,
 };
 pub use wgsl_color_kernels::validate_color_wgsl_sources;
 pub use wgsl_effects_kernels::validate_fx_wgsl_sources;
